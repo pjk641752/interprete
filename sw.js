@@ -1,7 +1,7 @@
 /* Interpreter PWA service worker.
    Caches only the app shell. API calls always go to the network. */
 
-const CACHE = "interp-shell-v35";
+const CACHE = "interp-shell-v36";
 const SHELL = [
   "./",
   "./index.html",
@@ -9,6 +9,9 @@ const SHELL = [
   "./app.js",
   "./words-es.js",
   "./lesson.js",
+  "./book.js",
+  "./book/index.json",
+  "./book/week1.json",
   "./lame.min.js",
   "./icon-192.png",
   "./icon-512.png",

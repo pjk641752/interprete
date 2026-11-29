@@ -29,7 +29,7 @@
   }
 
   header{display:flex;align-items:center;gap:8px;padding:11px 14px 9px}
-  .brand{font-weight:700;font-size:15px;letter-spacing:.2px}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.2px;white-space:nowrap}
   .spacer{flex:1}
   .chip{
     border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -254,6 +254,13 @@
   .L-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;
     padding:11px 13px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .L-foot:empty{display:none}
+  .B-pick{padding:4px 2px 10px}
+  .B-modes{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .B-mode.on{background:rgba(124,196,255,.18);border-color:rgba(124,196,255,.5);color:#cfe7fb}
+  .B-hint{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 2px 9px}
+  .B-info{font-size:12.5px;color:var(--dim);line-height:1.5;margin:9px 2px 13px;font-variant-numeric:tabular-nums}
+  .B-go{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .B-go .btn{flex:0 0 auto;padding:11px 16px}
   .L-meta{font-size:10.5px;color:var(--dim);line-height:1.5}
   .L-busy{padding:52px 16px;text-align:center}
   .L-busy-t{font-size:15px;font-weight:650}
@@ -304,6 +311,7 @@
   <span class="spacer"></span>
   <button class="icon-btn lesson" id="openLesson" type="button" aria-label="오늘의 오디오 수업">🎧</button>
   <button class="icon-btn lesson shelf" id="openShelf" type="button" aria-label="저장된 수업 듣기">📚 수업</button>
+  <button class="icon-btn lesson" id="openBook" type="button" aria-label="교재 복습" title="교재 복습">📘</button>
   <button class="icon-btn kakao" id="sendKakao" type="button" aria-label="오늘 정리 카톡으로 보내기">💬</button>
   <button class="icon-btn" id="openUsage" type="button" aria-label="사용량">📊</button>
   <button class="icon-btn" id="openSettings" type="button" aria-label="설정">⚙</button>
@@ -575,5 +583,6 @@
 <script src="app.js"></script>
 <script src="words-es.js"></script>
 <script src="lesson.js"></script>
+<script src="book.js"></script>
 </body>
 </html>

@@ -36,6 +36,9 @@ const TTS_SR = 24000;
 const MP3_KBPS = 64;
 const TTS_CONCURRENCY = 3;
 const KEEP_LESSONS = 7;
+/* 📘 textbook reviews (book.js) are kept apart, so they never push a daily lesson out */
+const KEEP_BOOK_LESSONS = 10;
+const isBookRec = (r) => !!r && typeof r.date === "string" && r.date.indexOf("book-") === 0;
 
 /* An mp3 round trip is not sample-exact. LAME prepends 576 samples of encoder
    delay and the decoder adds its own filterbank lag, so what <audio> reports
@@ -1718,6 +1721,11 @@ function lessonPartTimes(lesson){
 /* the footer and the exported file's subtitle */
 function lessonCountsText(c){
   c = c || {};
+  if (c.book){
+    return "교재 · 단어 " + (c.words || 0) + " · 표현 " + (c.expr || 0) + " · 동사 " + (c.verbs || 0) +
+      " · 문장 " + (c.sentences || 0) + (c.recall ? " · 기억 " + c.recall : "") +
+      (c.spaced ? " · 지난 날 " + c.spaced : "");
+  }
   if (c.targets != null){
     return "표현 " + c.targets + (c.idioms ? " · 숙어 " + c.idioms : "") + (c.frames ? " · 뼈대 " + c.frames : "") +
       " · 상황극 " + (c.story || 0) + "줄 · 챌린지 " + (c.challenge || 0);
@@ -1760,7 +1768,7 @@ function lessonTimeline(lesson, sr){
     lesson.rows[i].until = (i + 1 < lesson.rows.length) ? lesson.rows[i + 1].start : total;
   }
   lesson.totalMs = total;
-  if (lesson.fmt === LESSON_FMT || lesson.fmt === TEACH_FMT) lessonPartTimes(lesson);
+  if (lesson.fmt === LESSON_FMT || lesson.fmt === TEACH_FMT || lesson.fmt === "book1") lessonPartTimes(lesson);
   return lesson;
 }
 
@@ -3274,7 +3282,9 @@ async function lessonSave(rec){
       await rq2p(lessonStore(db,"readwrite").put(rec));
       const all = await rq2p(lessonStore(db,"readonly").getAll());
       all.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-      for (const old of all.slice(KEEP_LESSONS)) await rq2p(lessonStore(db,"readwrite").delete(old.date));
+      const daily = all.filter((r) => !isBookRec(r)), books = all.filter(isBookRec);
+      for (const old of daily.slice(KEEP_LESSONS).concat(books.slice(KEEP_BOOK_LESSONS)))
+        await rq2p(lessonStore(db,"readwrite").delete(old.date));
     } finally { db.close(); }
   } finally { endSave(); }
 }
@@ -3290,7 +3300,7 @@ async function lessonList(){
    review. Today's own record (a 다시 만들기) never counts. */
 async function lessonPrevFor(iso){
   const all = await lessonList();
-  const older = all.filter((r) => asObj(r) && typeof r.date === "string" && r.date < iso)
+  const older = all.filter((r) => asObj(r) && typeof r.date === "string" && !isBookRec(r) && r.date < iso)
     .sort((a, b) => b.date.localeCompare(a.date));
   for (const r of older) if (reviewItemsFrom(r).length) return r;
   return null;
@@ -3319,7 +3329,7 @@ let lessonLoop = jget(LESSON_LOOP_KEY, false) === true;
    date AND the record's createdAt: 다시 만들기 keeps the date but is a different
    lesson, and must not inherit the old one's place. Only a handful are kept. */
 const LESSON_POS_KEY = "interp.lessonPos";
-const LESSON_POS_KEEP = 10;
+const LESSON_POS_KEEP = 20;      // daily and 📘 book records both keep a place
 const LESSON_POS_END_MS = 1500;     // this close to the end counts as finished
 let lessonPosArmed = false;         // the current mount has actually been played
 let lessonPosSec = -1;              // last whole second written, to write ~1/s
@@ -5027,7 +5037,7 @@ async function showPast(){
        and send the user looking in different places */
     lessonMessage("저장된 수업을 읽지 못했습니다.", (listErr && listErr.message) || String(listErr));
   } else if (!all.length){
-    lessonMessage("저장된 수업이 없습니다.", "수업을 만들면 최근 " + KEEP_LESSONS + "개까지 여기에 남습니다.");
+    lessonMessage("저장된 수업이 없습니다.", "수업을 만들면 최근 " + KEEP_LESSONS + "개(교재 복습은 따로 " + KEEP_BOOK_LESSONS + "개)까지 여기에 남습니다.");
   } else {
     let html = '<div class="L-sec">지난 수업</div>';
     for (const r of all){

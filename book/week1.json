@@ -1,0 +1,3161 @@
+{
+ "version": 2,
+ "book": "멕시코 스페인어 — 하루 한 장",
+ "week": 1,
+ "markup": "pr 와 글 칸 안: [음절]=힘주는 소리(밑줄) · {스페인어}=스페인어 굵게 · ((발음))=발음 · **굵게** · 동사 칸 «형태|발음», 앞에 !=불규칙 칸",
+ "tags": {
+  "MX": "멕시코 생활 말 — 시험 답에는 쓰지 않기",
+  "시험": "DELE 쓰기·말하기에 좋은 표준 표현"
+ },
+ "days": [
+  {
+   "code": "MX-D01",
+   "day": "01",
+   "title": "첫 출근 — 인사하고 회의 시간 묻기",
+   "scene": "사무실 첫날 아침",
+   "dialogue": [
+    [
+     "팀장",
+     "Buenos días, ¿cómo estás?",
+     "부[에]노스 [디]아스, [꼬]모 에스[따]스?",
+     "좋은 아침, 잘 지내?"
+    ],
+    [
+     "나",
+     "Bien, gracias. Mucho gusto, me llamo ___.",
+     "비[엔], 그[라]시아스. [무]초 [구]스또, 메 [야]모 ___.",
+     "좋아요, 고마워요. 반가워요, 제 이름은 ___(이)에요."
+    ],
+    [
+     "동료",
+     "¡Güey, llegaste tarde!",
+     "[웨]이, 예[가]스떼 [따]르데!",
+     "야, 너 늦게 왔잖아!"
+    ],
+    [
+     "나",
+     "Perdón… ¿A qué hora es la junta?",
+     "뻬르[돈]… 아 께 [오]라 에스 라 [훈]따?",
+     "미안… 회의 몇 시야?"
+    ],
+    [
+     "동료",
+     "Ahorita.",
+     "아오[리]따",
+     "곧."
+    ],
+    [
+     "나",
+     "¿Mande? ¿A qué hora?",
+     "[만]데? 아 께 [오]라?",
+     "네? 몇 시라고?"
+    ],
+    [
+     "동료",
+     "A las diez. Y después, la comida.",
+     "아 라스 디[에]스. 이 데스뿌[에]스, 라 꼬[미]다.",
+     "10시. 그다음엔 점심."
+    ],
+    [
+     "나",
+     "¡No manches! Hoy hay mucha chamba.",
+     "노 [만]체스! [오]이 [아]이 [무]차 [참]바.",
+     "헐! 오늘 일 많네."
+    ],
+    [
+     "동료",
+     "Oye, ¿vienes a comer con nosotros?",
+     "[오]예, 비[에]네스 아 꼬[메]르 꼰 노[소]뜨로스?",
+     "야, 우리랑 점심 같이 갈래?"
+    ],
+    [
+     "나",
+     "¡Claro! ¿Adónde vamos?",
+     "끌[라]로! 아[돈]데 [바]모스?",
+     "좋지! 어디 가?"
+    ],
+    [
+     "동료",
+     "A la fonda de la esquina. Es buena y barata.",
+     "아 라 [폰]다 데 라 에스[끼]나. 에스 부[에]나 이 바[라]따.",
+     "모퉁이 폰다. 맛있고 싸."
+    ],
+    [
+     "나",
+     "Perfecto. ¡Vamos!",
+     "뻬르[펙]또. [바]모스!",
+     "좋아. 가자!"
+    ]
+   ],
+   "words": [
+    {
+     "es": "el jefe · la jefa",
+     "pr": "엘 [헤]페 · 라 [헤]파",
+     "m": "상사, 사장",
+     "tip": "직원이 나를 부를 때 «jefe»",
+     "ex": [
+      "La jefa llega hoy.",
+      "라 [헤]파 [예]가 [오]이",
+      "사장님 오늘 와요."
+     ]
+    },
+    {
+     "es": "el compañero",
+     "pr": "엘 꼼빠[녜]로",
+     "m": "동료",
+     "tip": "여자 compañera",
+     "ex": [
+      "Mi compañero es Luis.",
+      "미 꼼빠[녜]로 에스 루[이]스",
+      "내 동료는 루이스야."
+     ]
+    },
+    {
+     "es": "el trabajo",
+     "pr": "엘 뜨라[바]호",
+     "m": "일, 직장",
+     "tip": "trabajar 일하다",
+     "ex": [
+      "Voy al trabajo.",
+      "[보]이 알 뜨라[바]호",
+      "일하러 가."
+     ]
+    },
+    {
+     "es": "la chamba",
+     "tag": "MX",
+     "pr": "라 [참]바",
+     "m": "일",
+     "tip": "편한 말",
+     "ex": [
+      "Hay mucha chamba.",
+      "[아]이 [무]차 [참]바",
+      "일이 많아."
+     ]
+    },
+    {
+     "es": "la junta",
+     "tag": "MX",
+     "pr": "라 [훈]따",
+     "m": "회의",
+     "tip": "시험엔 la reunión",
+     "ex": [
+      "La junta es a las diez.",
+      "라 [훈]따 에스 아 라스 디[에]스",
+      "회의는 10시야."
+     ]
+    },
+    {
+     "es": "hoy",
+     "pr": "[오]이",
+     "m": "오늘",
+     "ex": [
+      "Hoy no hay junta.",
+      "[오]이 노 [아]이 [훈]따",
+      "오늘 회의 없어."
+     ]
+    },
+    {
+     "es": "la comida",
+     "tag": "MX",
+     "pr": "라 꼬[미]다",
+     "m": "점심(큰 식사), 음식",
+     "ex": [
+      "¿A qué hora es la comida?",
+      "아 께 [오]라 에스 라 꼬[미]다",
+      "점심 몇 시야?"
+     ],
+     "tip": "«점심» 뜻만 멕시코식"
+    },
+    {
+     "es": "güey",
+     "tag": "MX",
+     "pr": "[웨]이",
+     "m": "야, 친구야",
+     "tip": "친구끼리만 · 손님·직원·윗사람에겐 금지",
+     "ex": [
+      "¿Qué onda, güey?",
+      "께 [온]다, [웨]이",
+      "야, 별일 없어?"
+     ]
+    },
+    {
+     "es": "la oficina",
+     "pr": "라 오피[시]나",
+     "m": "사무실",
+     "tip": "드라마 «La Oficina»",
+     "ex": [
+      "Estoy en la oficina.",
+      "에스[또]이 엔 라 오피[시]나",
+      "사무실에 있어."
+     ]
+    },
+    {
+     "es": "el equipo",
+     "pr": "엘 에[끼]뽀",
+     "m": "팀",
+     "tip": "축구팀도 equipo",
+     "ex": [
+      "Mi equipo es muy bueno.",
+      "미 에[끼]뽀 에스 [무]이 부[에]노",
+      "우리 팀 정말 좋아."
+     ]
+    },
+    {
+     "es": "temprano",
+     "pr": "뗌쁘[라]노",
+     "m": "일찍",
+     "tip": "↔ tarde 늦게",
+     "ex": [
+      "Hoy llego temprano.",
+      "[오]이 [예]고 뗌쁘[라]노",
+      "오늘은 일찍 와요."
+     ]
+    },
+    {
+     "es": "la fonda",
+     "tag": "MX",
+     "pr": "라 [폰]다",
+     "m": "싸고 푸짐한 동네 밥집",
+     "tip": "점심 정식 = comida corrida",
+     "ex": [
+      "Comemos en la fonda.",
+      "꼬[메]모스 엔 라 [폰]다",
+      "폰다에서 먹어."
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "estar",
+     "pr": "에스[따]르",
+     "m": "상태·위치 (~하다, 있다)",
+     "pres": [
+      "!estoy|에스[또]이",
+      "estás|에스[따]스",
+      "está|에스[따]",
+      "estamos|에스[따]모스",
+      "están|에스[딴]"
+     ],
+     "past": [
+      "!estuve|에스[뚜]베",
+      "!estuviste|에스뚜[비]스떼",
+      "!estuvo|에스[뚜]보",
+      "!estuvimos|에스뚜[비]모스",
+      "!estuvieron|에스뚜비[에]론"
+     ]
+    },
+    {
+     "inf": "ser",
+     "pr": "[세]르",
+     "m": "~이다 (안 변하는 것) · 통째 불규칙",
+     "pres": [
+      "soy|[소]이",
+      "eres|[에]레스",
+      "es|[에]스",
+      "somos|[소]모스",
+      "son|[손]"
+     ],
+     "past": [
+      "fui|푸[이]",
+      "fuiste|푸[이]스떼",
+      "fue|푸[에]",
+      "fuimos|푸[이]모스",
+      "fueron|푸[에]론"
+     ]
+    },
+    {
+     "inf": "ir",
+     "pr": "[이]르",
+     "m": "가다 · 통째 불규칙",
+     "pres": [
+      "voy|[보]이",
+      "vas|[바]스",
+      "va|[바]",
+      "vamos|[바]모스",
+      "van|[반]"
+     ],
+     "past": [
+      "fui|푸[이]",
+      "fuiste|푸[이]스떼",
+      "fue|푸[에]",
+      "fuimos|푸[이]모스",
+      "fueron|푸[에]론"
+     ]
+    },
+    {
+     "inf": "llegar",
+     "pr": "예[가]르",
+     "m": "도착하다 · 규칙 -ar · 과거 yo g→gu",
+     "pres": [
+      "llego|[예]고",
+      "llegas|[예]가스",
+      "llega|[예]가",
+      "llegamos|예[가]모스",
+      "llegan|[예]간"
+     ],
+     "past": [
+      "!llegué|예[게]",
+      "llegaste|예[가]스떼",
+      "llegó|예[고]",
+      "llegamos|예[가]모스",
+      "llegaron|예[가]론"
+     ]
+    },
+    {
+     "inf": "venir",
+     "pr": "베[니]르",
+     "m": "오다 · 불규칙 (yo -g, e→ie)",
+     "pres": [
+      "!vengo|[벵]고",
+      "!vienes|비[에]네스",
+      "!viene|비[에]네",
+      "venimos|베[니]모스",
+      "!vienen|비[에]넨"
+     ],
+     "past": [
+      "!vine|[비]네",
+      "!viniste|비[니]스떼",
+      "!vino|[비]노",
+      "!vinimos|비[니]모스",
+      "!vinieron|비니[에]론"
+     ]
+    },
+    {
+     "inf": "saludar",
+     "pr": "살루[다]르",
+     "m": "인사하다 · 규칙 -ar",
+     "pres": [
+      "saludo|살[루]도",
+      "saludas|살[루]다스",
+      "saluda|살[루]다",
+      "saludamos|살루[다]모스",
+      "saludan|살[루]단"
+     ],
+     "past": [
+      "saludé|살루[데]",
+      "saludaste|살루[다]스떼",
+      "saludó|살루[도]",
+      "saludamos|살루[다]모스",
+      "saludaron|살루[다]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**ser vs estar** — 이름·시간·직업은 {ser} ({Son las diez.} · {Soy ___.}) · 기분·위치는 {estar} ({¿Cómo estás?})",
+    "**ir 과거 = ser 과거** — fui 하나로 «나 갔어 / 나였어» 둘 다. 앞뒤 말로 구별",
+    "**통째로** — {hay} (([아]이)) ~가 있다 · {me llamo} ((메 [야]모)) 제 이름은",
+    "**venir vs ir** — 내 쪽으로 오면 {venir} ({¡Ven!} (([벤])) 이리 와) · 멀어지면 {ir}"
+   ],
+   "expr": [
+    {
+     "es": "¿Mande?",
+     "tag": "MX",
+     "pr": "[만]데",
+     "m": "네? 뭐라고요?",
+     "y": "부를 때·못 들었을 때 공손한 대답. ¿Qué? 는 퉁명스러움.",
+     "ex": [
+      "—¡Juan! —¿Mande?",
+      "후[안] · [만]데",
+      "—후안! —네?"
+     ]
+    },
+    {
+     "es": "ahorita",
+     "tag": "MX",
+     "pr": "아오[리]따",
+     "m": "곧, 이따가",
+     "y": "ahora(지금)+ita(작게). 지금일 수도 몇 시간 뒤일 수도.",
+     "ex": [
+      "Ahorita voy.",
+      "아오[리]따 [보]이",
+      "금방 갈게."
+     ]
+    },
+    {
+     "es": "¡No manches!",
+     "tag": "MX",
+     "pr": "노 [만]체스",
+     "m": "헐! 말도 안 돼!",
+     "y": "놀람·어이없음. 친구끼리만.",
+     "ex": [
+      "¡No manches, güey!",
+      "노 [만]체스, [웨]이",
+      "헐, 대박!"
+     ]
+    },
+    {
+     "es": "¡Bienvenido!",
+     "tag": "시험",
+     "pr": "비엔베[니]도",
+     "m": "환영해요!",
+     "y": "여자에겐 bienvenida, 여럿이면 bienvenidos.",
+     "ex": [
+      "¡Bienvenidos a México!",
+      "비엔베[니]도스 아 [메]히꼬",
+      "멕시코에 오신 걸 환영해요!"
+     ]
+    },
+    {
+     "es": "Nos vemos.",
+     "pr": "노스 [베]모스",
+     "m": "또 봐요, 이따 봐.",
+     "y": "헤어질 때 제일 흔한 말. Hasta luego 보다 편함.",
+     "ex": [
+      "Nos vemos mañana.",
+      "노스 [베]모스 마[냐]나",
+      "내일 봐."
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "좋은 아침, 잘 지내?",
+     "br": "buenos 좋은 + días 날들 · 오후 buenas tardes · 밤 buenas noches",
+     "es": "Buenos días, ¿cómo estás?",
+     "tag": "시험",
+     "pr": "부[에]노스 [디]아스, [꼬]모 에스[따]스"
+    },
+    {
+     "ko": "반가워요, 제 이름은 ___(이)에요.",
+     "br": "mucho 많은 + gusto 기쁨 · me 나를 + llamo 부른다",
+     "es": "Mucho gusto, me llamo ___.",
+     "tag": "시험",
+     "pr": "[무]초 [구]스또, 메 [야]모 ___"
+    },
+    {
+     "ko": "회의가 몇 시예요?",
+     "br": "a ~에 + qué hora 몇 시 + es 이다 · 대답 A las diez. 아 라스 디에스",
+     "es": "¿A qué hora es la junta?",
+     "pr": "아 께 [오]라 에스 라 [훈]따"
+    },
+    {
+     "ko": "오늘 늦을 거예요, 미안해요.",
+     "br": "llego 나 도착해 + tarde 늦게 · 현재형으로 가까운 미래도",
+     "es": "Hoy llego tarde, perdón.",
+     "pr": "[오]이 [예]고 [따]르데, 뻬르[돈]"
+    },
+    {
+     "ko": "저는 9시에 사무실에 와요.",
+     "br": "vengo 나 온다 + a la oficina 사무실로 · ir 가다 ↔ venir 오다",
+     "es": "Vengo a la oficina a las nueve.",
+     "tag": "시험",
+     "pr": "[벵]고 아 라 오피[시]나 아 라스 누[에]베"
+    },
+    {
+     "ko": "오늘 팀장님께 인사했어요.",
+     "br": "saludé 내가 인사했다 · 사람 앞에 a",
+     "es": "Hoy saludé a mi jefe.",
+     "tag": "시험",
+     "pr": "[오]이 살루[데] 아 미 [헤]페"
+    }
+   ],
+   "listen": "¿Mande? · güey · fui · llegó · nos vemos"
+  },
+  {
+   "code": "MX-D02",
+   "day": "02",
+   "title": "자기소개 — 이름·나라·일·사는 곳",
+   "scene": "가게에 처음 온 손님과",
+   "dialogue": [
+    [
+     "손님",
+     "Hola, ¿usted es el dueño?",
+     "[오]라, 우스[뗃] 에스 엘 두[에]뇨?",
+     "안녕하세요, 사장님이세요?"
+    ],
+    [
+     "나",
+     "Sí. Mucho gusto, soy ___.",
+     "[시]. [무]초 [구]스또, [소]이 ___.",
+     "네. 반갑습니다, 저는 ___(이)에요."
+    ],
+    [
+     "손님",
+     "Igualmente. ¿De dónde es usted?",
+     "이구알[멘]떼. 데 [돈]데 에스 우스[뗃]?",
+     "저도요. 어디서 오셨어요?"
+    ],
+    [
+     "나",
+     "Soy de Corea. Soy coreano.",
+     "[소]이 데 꼬[레]아. [소]이 꼬레[아]노.",
+     "한국에서 왔어요. 한국 사람이에요."
+    ],
+    [
+     "손님",
+     "¡Qué padre! ¿Y vive aquí?",
+     "께 [빠]드레! 이 [비]베 아[끼]?",
+     "멋지네요! 여기 사세요?"
+    ],
+    [
+     "나",
+     "Sí, vivo en la Ciudad de México. ¿Y usted a qué se dedica?",
+     "[시], [비]보 엔 라 시우[닫] 데 [메]히꼬. 이 우스[뗃] 아 께 세 데[디]까?",
+     "네, 멕시코시티에 살아요. 손님은 무슨 일 하세요?"
+    ],
+    [
+     "손님",
+     "Trabajo en un banco. Hablo un poco de inglés.",
+     "뜨라[바]호 엔 운 [방]꼬. [아]블로 운 [뽀]꼬 데 잉글[레]스.",
+     "은행에서 일해요. 영어 조금 해요."
+    ],
+    [
+     "나",
+     "Yo hablo coreano y un poco de español.",
+     "[요] [아]블로 꼬레[아]노 이 운 [뽀]꼬 데 에스빠[뇰].",
+     "저는 한국어랑 스페인어 조금 해요."
+    ],
+    [
+     "손님",
+     "¡Qué bien! ¿Y entiende todo?",
+     "께 비[엔]! 이 엔띠[엔]데 [또]도?",
+     "대단하네요! 다 알아들으세요?"
+    ],
+    [
+     "나",
+     "No todo. Aprendo un poco cada día.",
+     "[노] [또]도. 아쁘[렌]도 운 [뽀]꼬 [까]다 [디]아.",
+     "다는 아니에요. 매일 조금씩 배워요."
+    ],
+    [
+     "손님",
+     "Habla muy bien. ¿Cómo se llama su restaurante?",
+     "[아]블라 [무]이 비[엔]. [꼬]모 세 [야]마 수 레스따우[란]떼?",
+     "말 잘하시네요. 식당 이름이 뭐예요?"
+    ],
+    [
+     "나",
+     "Se llama «___». ¡Pase, por favor!",
+     "세 [야]마 ___. [빠]세, 뽀르 파[보]르!",
+     "«___»예요. 어서 들어오세요!"
+    ]
+   ],
+   "words": [
+    {
+     "es": "el dueño · la dueña",
+     "pr": "엘 두[에]뇨 · 라 두[에]냐",
+     "m": "주인, 사장",
+     "tip": "가게 주인. 직원은 «jefe» 라고 부름",
+     "ex": [
+      "El dueño es coreano.",
+      "엘 두[에]뇨 에스 꼬레[아]노",
+      "사장님은 한국 사람이에요."
+     ]
+    },
+    {
+     "es": "coreano · coreana",
+     "pr": "꼬레[아]노 · 꼬레[아]나",
+     "m": "한국 사람, 한국어",
+     "tip": "나라 사람·언어는 소문자",
+     "ex": [
+      "Soy coreano.",
+      "[소]이 꼬레[아]노",
+      "저는 한국 사람이에요."
+     ]
+    },
+    {
+     "es": "mexicano · mexicana",
+     "pr": "메히[까]노 · 메히[까]나",
+     "m": "멕시코 사람",
+     "tip": "x 는 ㅎ 소리 (México 메히꼬)",
+     "ex": [
+      "Luis es mexicano.",
+      "루[이]스 에스 메히[까]노",
+      "루이스는 멕시코 사람이야."
+     ]
+    },
+    {
+     "es": "el restaurante",
+     "pr": "엘 레스따우[란]떼",
+     "m": "식당",
+     "ex": [
+      "Es un restaurante coreano.",
+      "에스 운 레스따우[란]떼 꼬레[아]노",
+      "한식당이에요."
+     ]
+    },
+    {
+     "es": "la ciudad",
+     "pr": "라 시우[닫]",
+     "m": "도시",
+     "tip": "CDMX = 멕시코시티",
+     "ex": [
+      "Vivo en la ciudad.",
+      "[비]보 엔 라 시우[닫]",
+      "시내에 살아요."
+     ]
+    },
+    {
+     "es": "el país",
+     "pr": "엘 빠[이]스",
+     "m": "나라",
+     "ex": [
+      "¿De qué país eres?",
+      "데 께 빠[이]스 [에]레스",
+      "어느 나라 사람이야?"
+     ]
+    },
+    {
+     "es": "el idioma",
+     "pr": "엘 이디[오]마",
+     "m": "언어",
+     "tip": "-ma 로 끝나도 el",
+     "ex": [
+      "Hablo dos idiomas.",
+      "[아]블로 [도]스 이디[오]마스",
+      "2개 국어를 해요."
+     ]
+    },
+    {
+     "es": "padre",
+     "tag": "MX",
+     "pr": "[빠]드레",
+     "m": "멋진, 끝내주는",
+     "tip": "원래 뜻은 아버지 · 시험엔 ¡Qué bien!",
+     "ex": [
+      "¡Qué padre!",
+      "께 [빠]드레",
+      "멋지다!"
+     ]
+    },
+    {
+     "es": "el nombre · el apellido",
+     "pr": "엘 [놈]브레 · 엘 아뻬[이]도",
+     "m": "이름 · 성",
+     "tip": "서류엔 «이름 + 성» 순서",
+     "ex": [
+      "Mi apellido es Kim.",
+      "미 아뻬[이]도 에스 [낌]",
+      "제 성은 김이에요."
+     ]
+    },
+    {
+     "es": "el cocinero · la cocinera",
+     "pr": "엘 꼬시[네]로 · 라 꼬시[네]라",
+     "m": "요리사",
+     "ex": [
+      "Mi cocinero es de Puebla.",
+      "미 꼬시[네]로 에스 데 뿌[에]블라",
+      "우리 요리사는 푸에블라 출신이에요."
+     ]
+    },
+    {
+     "es": "el español · el inglés",
+     "pr": "엘 에스빠[뇰] · 엘 잉글[레]스",
+     "m": "스페인어 · 영어",
+     "tip": "hablar 뒤에선 el 빼고 «Hablo inglés.»",
+     "ex": [
+      "El español es difícil.",
+      "엘 에스빠[뇰] 에스 디[피]실",
+      "스페인어는 어려워요."
+     ]
+    },
+    {
+     "es": "casado · soltero",
+     "pr": "까[사]도 · 솔[떼]로",
+     "m": "결혼한 · 미혼인",
+     "tip": "여자면 casada · soltera",
+     "ex": [
+      "Estoy casado.",
+      "에스[또]이 까[사]도",
+      "결혼했어요."
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "tener",
+     "pr": "떼[네]르",
+     "m": "가지다, 있다 · 불규칙",
+     "pres": [
+      "!tengo|[뗑]고",
+      "!tienes|띠[에]네스",
+      "!tiene|띠[에]네",
+      "tenemos|떼[네]모스",
+      "!tienen|띠[에]넨"
+     ],
+     "past": [
+      "!tuve|[뚜]베",
+      "!tuviste|뚜[비]스떼",
+      "!tuvo|[뚜]보",
+      "!tuvimos|뚜[비]모스",
+      "!tuvieron|뚜비[에]론"
+     ]
+    },
+    {
+     "inf": "vivir",
+     "pr": "비[비]르",
+     "m": "살다 · 규칙 -ir",
+     "pres": [
+      "vivo|[비]보",
+      "vives|[비]베스",
+      "vive|[비]베",
+      "vivimos|비[비]모스",
+      "viven|[비]벤"
+     ],
+     "past": [
+      "viví|비[비]",
+      "viviste|비[비]스떼",
+      "vivió|비비[오]",
+      "vivimos|비[비]모스",
+      "vivieron|비비[에]론"
+     ]
+    },
+    {
+     "inf": "trabajar",
+     "pr": "뜨라바[하]르",
+     "m": "일하다 · 규칙 -ar",
+     "pres": [
+      "trabajo|뜨라[바]호",
+      "trabajas|뜨라[바]하스",
+      "trabaja|뜨라[바]하",
+      "trabajamos|뜨라바[하]모스",
+      "trabajan|뜨라[바]한"
+     ],
+     "past": [
+      "trabajé|뜨라바[헤]",
+      "trabajaste|뜨라바[하]스떼",
+      "trabajó|뜨라바[호]",
+      "trabajamos|뜨라바[하]모스",
+      "trabajaron|뜨라바[하]론"
+     ]
+    },
+    {
+     "inf": "hablar",
+     "pr": "아블[라]르",
+     "m": "말하다 · 규칙 -ar",
+     "pres": [
+      "hablo|[아]블로",
+      "hablas|[아]블라스",
+      "habla|[아]블라",
+      "hablamos|아블[라]모스",
+      "hablan|[아]블란"
+     ],
+     "past": [
+      "hablé|아블[레]",
+      "hablaste|아블[라]스떼",
+      "habló|아블[로]",
+      "hablamos|아블[라]모스",
+      "hablaron|아블[라]론"
+     ]
+    },
+    {
+     "inf": "aprender",
+     "pr": "아쁘렌[데]르",
+     "m": "배우다 · 규칙 -er",
+     "pres": [
+      "aprendo|아쁘[렌]도",
+      "aprendes|아쁘[렌]데스",
+      "aprende|아쁘[렌]데",
+      "aprendemos|아쁘렌[데]모스",
+      "aprenden|아쁘[렌]덴"
+     ],
+     "past": [
+      "aprendí|아쁘렌[디]",
+      "aprendiste|아쁘렌[디]스떼",
+      "aprendió|아쁘렌디[오]",
+      "aprendimos|아쁘렌[디]모스",
+      "aprendieron|아쁘렌디[에]론"
+     ]
+    },
+    {
+     "inf": "entender",
+     "pr": "엔뗀[데]르",
+     "m": "이해하다, 알아듣다 · e→ie",
+     "pres": [
+      "!entiendo|엔띠[엔]도",
+      "!entiendes|엔띠[엔]데스",
+      "!entiende|엔띠[엔]데",
+      "entendemos|엔뗀[데]모스",
+      "!entienden|엔띠[엔]덴"
+     ],
+     "past": [
+      "entendí|엔뗀[디]",
+      "entendiste|엔뗀[디]스떼",
+      "entendió|엔뗀디[오]",
+      "entendimos|엔뗀[디]모스",
+      "entendieron|엔뗀디[에]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**tener** — 현재 e→ie ({tienes}), yo 만 {tengo}. 과거는 tuv- 로 통째 바뀜",
+    "**규칙 어미** — 현재 -o -as -a -amos -an (-ir: -o -es -e -imos -en) · nosotros 과거 = 현재 (-ar·-ir만)",
+    "**출신 vs 언어** — {Soy de Corea.} 한국 출신 · {Hablo coreano.} 한국어 해요",
+    "**aprender a + 원형** — {Aprendo a cocinar.} ((아쁘[렌]도 아 꼬시[나]르)) 요리를 배워요"
+   ],
+   "expr": [
+    {
+     "es": "Mucho gusto. — Igualmente.",
+     "tag": "시험",
+     "pr": "[무]초 [구]스또 · 이구알[멘]떼",
+     "m": "반가워요. — 저도요.",
+     "y": "첫 만남. Encantado/a 도 같은 뜻.",
+     "ex": [
+      "Encantada.",
+      "엔깐[따]다",
+      "(여자가) 반가워요."
+     ]
+    },
+    {
+     "es": "¿De dónde eres?",
+     "tag": "시험",
+     "pr": "데 [돈]데 [에]레스",
+     "m": "어디 출신이야?",
+     "y": "존댓말 ¿De dónde es usted?",
+     "ex": [
+      "Soy de Seúl.",
+      "[소]이 데 세[울]",
+      "서울 출신이야."
+     ]
+    },
+    {
+     "es": "¿A qué te dedicas?",
+     "tag": "시험",
+     "pr": "아 께 떼 데[디]까스",
+     "m": "무슨 일 해?",
+     "y": "존댓말 ¿A qué se dedica?",
+     "ex": [
+      "Soy cocinero.",
+      "[소]이 꼬시[네]로",
+      "요리사야."
+     ]
+    },
+    {
+     "es": "¿Cómo te llamas?",
+     "tag": "시험",
+     "pr": "[꼬]모 떼 [야]마스",
+     "m": "이름이 뭐야?",
+     "y": "존댓말 ¿Cómo se llama? · 대답 Me llamo ___.",
+     "ex": [
+      "Me llamo Ana.",
+      "메 [야]모 [아]나",
+      "아나야."
+     ]
+    },
+    {
+     "es": "No entiendo.",
+     "tag": "시험",
+     "pr": "노 엔띠[엔]도",
+     "m": "못 알아들었어요.",
+     "y": "이어서 «¿Puede repetir, por favor?» 다시 말해 주실래요?",
+     "ex": [
+      "Más despacio, por favor.",
+      "[마]스 데스[빠]시오, 뽀르 파[보]르",
+      "좀 천천히요."
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "저는 한국 사람이고, 멕시코시티에 살아요.",
+     "br": "soy ~이다 + vivo en ~에 살다 · 두 문장을 y(그리고)로",
+     "es": "Soy coreano y vivo en la Ciudad de México.",
+     "tag": "시험",
+     "pr": "[소]이 꼬레[아]노 이 [비]보 엔 라 시우[닫] 데 [메]히꼬"
+    },
+    {
+     "ko": "저는 식당을 하고 있어요.",
+     "br": "tengo 나 가지고 있다 + un restaurante · 직원이면 Trabajo en un restaurante.",
+     "es": "Tengo un restaurante.",
+     "tag": "시험",
+     "pr": "[뗑]고 운 레스따우[란]떼"
+    },
+    {
+     "ko": "스페인어 조금 해요.",
+     "br": "un poco de 조금의 · 아주 조금 un poquito 운 뽀끼또",
+     "es": "Hablo un poco de español.",
+     "tag": "시험",
+     "pr": "[아]블로 운 [뽀]꼬 데 에스빠[뇰]"
+    },
+    {
+     "ko": "멕시코에 산 지 2년 됐어요.",
+     "br": "desde hace + 기간 = ~전부터 (그래서 현재형 vivo)",
+     "es": "Vivo en México desde hace dos años.",
+     "tag": "시험",
+     "pr": "[비]보 엔 [메]히꼬 데스데 [아]세 [도]스 [아]뇨스"
+    },
+    {
+     "ko": "저는 매일 스페인어를 배워요.",
+     "br": "aprendo 나 배운다 · todos los días 매일 (cada día 도 같음)",
+     "es": "Aprendo español todos los días.",
+     "tag": "시험",
+     "pr": "아쁘[렌]도 에스빠[뇰] [또]도스 로스 [디]아스"
+    },
+    {
+     "ko": "저는 요리사가 아니라 사장이에요.",
+     "br": "직업 앞엔 un/una 안 씀 · 부정은 동사 앞 no",
+     "es": "No soy cocinero, soy el dueño.",
+     "tag": "시험",
+     "pr": "노 [소]이 꼬시[네]로, [소]이 엘 두[에]뇨"
+    }
+   ],
+   "listen": "¿De dónde eres? · ¿A qué te dedicas? · ¡Qué padre! · tengo"
+  },
+  {
+   "code": "MX-D03",
+   "day": "03",
+   "title": "숫자·시간·요일 — 영업시간 안내",
+   "scene": "영업 전, 손님 전화",
+   "dialogue": [
+    [
+     "손님",
+     "Buenas tardes. ¿A qué hora abren?",
+     "부[에]나스 [따]르데스. 아 께 [오]라 [아]브렌?",
+     "안녕하세요. 몇 시에 열어요?"
+    ],
+    [
+     "나",
+     "Abrimos a la una y cerramos a las diez.",
+     "아브[리]모스 아 라 [우]나 이 세[라]모스 아 라스 디[에]스.",
+     "1시에 열고 10시에 닫아요."
+    ],
+    [
+     "손님",
+     "¿Abren los domingos?",
+     "[아]브렌 로스 도[밍]고스?",
+     "일요일에도 열어요?"
+    ],
+    [
+     "나",
+     "Sí, pero los lunes cerramos.",
+     "[시], [뻬]로 로스 [루]네스 세[라]모스.",
+     "네, 근데 월요일은 닫아요."
+    ],
+    [
+     "손님",
+     "¿Y qué hora es ahorita?",
+     "이 께 [오]라 에스 아오[리]따?",
+     "근데 지금 몇 시예요?"
+    ],
+    [
+     "나",
+     "Son las doce y media. Empezamos en media hora.",
+     "[손] 라스 [도]세 이 [메]디아. 엠뻬[사]모스 엔 [메]디아 [오]라.",
+     "12시 반이에요. 30분 뒤에 시작해요."
+    ],
+    [
+     "손님",
+     "¿Puedo reservar una mesa para las dos?",
+     "뿌[에]도 레세르[바]르 [우]나 [메]사 [빠]라 라스 [도]스?",
+     "2시로 테이블 예약할 수 있어요?"
+    ],
+    [
+     "나",
+     "Claro. ¿Para cuántas personas?",
+     "끌[라]로. [빠]라 꾸[안]따스 뻬르[소]나스?",
+     "그럼요. 몇 분이세요?"
+    ],
+    [
+     "손님",
+     "Somos cuatro, a nombre de Pedro.",
+     "[소]모스 꾸[아]뜨로, 아 [놈]브레 데 [뻬]드로.",
+     "네 명이요, 페드로 이름으로요."
+    ],
+    [
+     "나",
+     "Listo. Mesa para cuatro a las dos.",
+     "[리]스또. [메]사 [빠]라 꾸[아]뜨로 아 라스 [도]스.",
+     "됐어요. 2시, 네 분 자리요."
+    ],
+    [
+     "손님",
+     "Gracias. Llegamos a tiempo.",
+     "그[라]시아스. 예[가]모스 아 띠[엠]뽀.",
+     "고마워요. 제시간에 갈게요."
+    ],
+    [
+     "나",
+     "Los esperamos. ¡Hasta luego!",
+     "로스 에스뻬[라]모스. [아]스따 루[에]고!",
+     "기다릴게요. 이따 봬요!"
+    ]
+   ],
+   "numbers": [
+    [
+     "0",
+     "cero",
+     "[세]로"
+    ],
+    [
+     "1",
+     "uno",
+     "[우]노"
+    ],
+    [
+     "2",
+     "dos",
+     "[도]스"
+    ],
+    [
+     "3",
+     "tres",
+     "뜨[레]스"
+    ],
+    [
+     "4",
+     "cuatro",
+     "꾸[아]뜨로"
+    ],
+    [
+     "5",
+     "cinco",
+     "[싱]꼬"
+    ],
+    [
+     "6",
+     "seis",
+     "[세]이스"
+    ],
+    [
+     "7",
+     "siete",
+     "시[에]떼"
+    ],
+    [
+     "8",
+     "ocho",
+     "[오]초"
+    ],
+    [
+     "9",
+     "nueve",
+     "누[에]베"
+    ],
+    [
+     "10",
+     "diez",
+     "디[에]스"
+    ],
+    [
+     "11",
+     "once",
+     "[온]세"
+    ],
+    [
+     "12",
+     "doce",
+     "[도]세"
+    ],
+    [
+     "13",
+     "trece",
+     "뜨[레]세"
+    ],
+    [
+     "14",
+     "catorce",
+     "까[또]르세"
+    ],
+    [
+     "15",
+     "quince",
+     "[낀]세"
+    ],
+    [
+     "16",
+     "dieciséis",
+     "디에시[세]이스"
+    ],
+    [
+     "17",
+     "diecisiete",
+     "디에시시[에]떼"
+    ],
+    [
+     "18",
+     "dieciocho",
+     "디에시[오]초"
+    ],
+    [
+     "19",
+     "diecinueve",
+     "디에시누[에]베"
+    ],
+    [
+     "20",
+     "veinte",
+     "[베]인떼"
+    ],
+    [
+     "21",
+     "veintiuno",
+     "베인띠[우]노"
+    ],
+    [
+     "22",
+     "veintidós",
+     "베인띠[도]스"
+    ],
+    [
+     "23",
+     "veintitrés",
+     "베인띠뜨[레]스"
+    ],
+    [
+     "24",
+     "veinticuatro",
+     "베인띠꾸[아]뜨로"
+    ],
+    [
+     "25",
+     "veinticinco",
+     "베인띠[싱]꼬"
+    ],
+    [
+     "26",
+     "veintiséis",
+     "베인띠[세]이스"
+    ],
+    [
+     "27",
+     "veintisiete",
+     "베인띠시[에]떼"
+    ],
+    [
+     "28",
+     "veintiocho",
+     "베인띠[오]초"
+    ],
+    [
+     "29",
+     "veintinueve",
+     "베인띠누[에]베"
+    ],
+    [
+     "30",
+     "treinta",
+     "뜨[레]인따"
+    ],
+    [
+     "31",
+     "treinta y uno",
+     "뜨[레]인따 이 [우]노"
+    ]
+   ],
+   "numtip": "16~29 는 한 단어 · 31부터 «treinta y uno» 띄어 씀 · 1시만 «la una»",
+   "days7": [
+    [
+     "월",
+     "lunes",
+     "[루]네스"
+    ],
+    [
+     "화",
+     "martes",
+     "[마]르떼스"
+    ],
+    [
+     "수",
+     "miércoles",
+     "미[에]르꼴레스"
+    ],
+    [
+     "목",
+     "jueves",
+     "후[에]베스"
+    ],
+    [
+     "금",
+     "viernes",
+     "비[에]르네스"
+    ],
+    [
+     "토",
+     "sábado",
+     "[사]바도"
+    ],
+    [
+     "일",
+     "domingo",
+     "도[밍]고"
+    ]
+   ],
+   "daytip": "요일은 소문자 · {el lunes} 이번 월요일에 · {los lunes} 월요일마다",
+   "verbs": [
+    {
+     "inf": "abrir",
+     "pr": "아브[리]르",
+     "m": "열다 · 규칙 -ir",
+     "pres": [
+      "abro|[아]브로",
+      "abres|[아]브레스",
+      "abre|[아]브레",
+      "abrimos|아브[리]모스",
+      "abren|[아]브렌"
+     ],
+     "past": [
+      "abrí|아브[리]",
+      "abriste|아브[리]스떼",
+      "abrió|아브리[오]",
+      "abrimos|아브[리]모스",
+      "abrieron|아브리[에]론"
+     ]
+    },
+    {
+     "inf": "cerrar",
+     "pr": "세[라]르",
+     "m": "닫다 · e→ie",
+     "pres": [
+      "!cierro|시[에]로",
+      "!cierras|시[에]라스",
+      "!cierra|시[에]라",
+      "cerramos|세[라]모스",
+      "!cierran|시[에]란"
+     ],
+     "past": [
+      "cerré|세[레]",
+      "cerraste|세[라]스떼",
+      "cerró|세[로]",
+      "cerramos|세[라]모스",
+      "cerraron|세[라]론"
+     ]
+    },
+    {
+     "inf": "empezar",
+     "pr": "엠뻬[사]르",
+     "m": "시작하다 · e→ie · 과거 yo z→c",
+     "pres": [
+      "!empiezo|엠삐[에]소",
+      "!empiezas|엠삐[에]사스",
+      "!empieza|엠삐[에]사",
+      "empezamos|엠뻬[사]모스",
+      "!empiezan|엠삐[에]산"
+     ],
+     "past": [
+      "!empecé|엠뻬[세]",
+      "empezaste|엠뻬[사]스떼",
+      "empezó|엠뻬[소]",
+      "empezamos|엠뻬[사]모스",
+      "empezaron|엠뻬[사]론"
+     ]
+    },
+    {
+     "inf": "poder",
+     "pr": "뽀[데]르",
+     "m": "~할 수 있다 · o→ue",
+     "pres": [
+      "!puedo|뿌[에]도",
+      "!puedes|뿌[에]데스",
+      "!puede|뿌[에]데",
+      "podemos|뽀[데]모스",
+      "!pueden|뿌[에]덴"
+     ],
+     "past": [
+      "!pude|[뿌]데",
+      "!pudiste|뿌[디]스떼",
+      "!pudo|[뿌]도",
+      "!pudimos|뿌[디]모스",
+      "!pudieron|뿌디[에]론"
+     ]
+    },
+    {
+     "inf": "salir",
+     "pr": "살[리]르",
+     "m": "나가다, 퇴근하다 · yo 만 불규칙",
+     "pres": [
+      "!salgo|[살]고",
+      "sales|[살]레스",
+      "sale|[살]레",
+      "salimos|살[리]모스",
+      "salen|[살]렌"
+     ],
+     "past": [
+      "salí|살[리]",
+      "saliste|살[리]스떼",
+      "salió|살리[오]",
+      "salimos|살[리]모스",
+      "salieron|살리[에]론"
+     ]
+    },
+    {
+     "inf": "volver",
+     "pr": "볼[베]르",
+     "m": "돌아오다, 다시 오다 · o→ue",
+     "pres": [
+      "!vuelvo|부[엘]보",
+      "!vuelves|부[엘]베스",
+      "!vuelve|부[엘]베",
+      "volvemos|볼[베]모스",
+      "!vuelven|부[엘]벤"
+     ],
+     "past": [
+      "volví|볼[비]",
+      "volviste|볼[비]스떼",
+      "volvió|볼비[오]",
+      "volvimos|볼[비]모스",
+      "volvieron|볼비[에]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**e→ie · o→ue** — 힘주는 자리만 바뀜. nosotros 는 그대로 ({cerramos}, {podemos})",
+    "**몇 시** — 1시만 {Es la una.} · 나머지 {Son las dos.} · ~시에 {a las dos}",
+    "**poder + 원형** — {¿Puedo pagar?} ~해도 돼요? · {No puedo.} 못 해요",
+    "**salir de · volver a** — {Salgo de casa.} (([살]고 데 [까]사)) 집에서 나가 · {Vuelvo a casa.} 집에 돌아와"
+   ],
+   "expr": [
+    {
+     "es": "¿Qué hora es?",
+     "tag": "시험",
+     "pr": "께 [오]라 에스",
+     "m": "지금 몇 시예요?",
+     "y": "대답 Son las tres. · 1시는 Es la una.",
+     "ex": [
+      "Es la una y media.",
+      "에스 라 [우]나 이 [메]디아",
+      "1시 반."
+     ]
+    },
+    {
+     "es": "¿A qué hora abren?",
+     "tag": "시험",
+     "pr": "아 께 [오]라 [아]브렌",
+     "m": "몇 시에 열어요?",
+     "y": "닫는 시간은 ¿A qué hora cierran?",
+     "ex": [
+      "A las nueve.",
+      "아 라스 누[에]베",
+      "9시요."
+     ]
+    },
+    {
+     "es": "y media · y cuarto",
+     "pr": "이 [메]디아 · 이 꾸[아]르또",
+     "m": "~시 반 · ~시 15분",
+     "y": "15분 전은 menos cuarto · MX «cuarto para las tres»",
+     "ex": [
+      "Las ocho y media.",
+      "라스 [오]초 이 [메]디아",
+      "8시 반."
+     ]
+    },
+    {
+     "es": "Hasta luego.",
+     "tag": "시험",
+     "pr": "[아]스따 루[에]고",
+     "m": "이따 봐요, 안녕히 가세요.",
+     "y": "손님 보낼 때. 내일 다시 보면 Hasta mañana.",
+     "ex": [
+      "¡Hasta mañana, jefe!",
+      "[아]스따 마[냐]나, [헤]페",
+      "내일 봬요, 사장님!"
+     ]
+    },
+    {
+     "es": "¿Cuándo?",
+     "tag": "시험",
+     "pr": "꾸[안]도",
+     "m": "언제?",
+     "y": "대답 el lunes · mañana · a las dos.",
+     "ex": [
+      "¿Cuándo vuelves?",
+      "꾸[안]도 부[엘]베스",
+      "언제 돌아와?"
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "우리는 화요일부터 일요일까지 열어요.",
+     "br": "de A a B = A부터 B까지 · abrimos 우리가 연다",
+     "es": "Abrimos de martes a domingo.",
+     "tag": "시험",
+     "pr": "아브[리]모스 데 [마]르떼스 아 도[밍]고"
+    },
+    {
+     "ko": "월요일에는 닫아요.",
+     "br": "los + 요일 = 매주 그 요일 · cerramos 우리가 닫는다",
+     "es": "Los lunes cerramos.",
+     "tag": "시험",
+     "pr": "로스 [루]네스 세[라]모스"
+    },
+    {
+     "ko": "지금 3시 15분이에요.",
+     "br": "son las + 시 + y cuarto · 1시면 Es la una y cuarto.",
+     "es": "Son las tres y cuarto.",
+     "tag": "시험",
+     "pr": "[손] 라스 뜨[레]스 이 꾸[아]르또"
+    },
+    {
+     "ko": "2시로 테이블 예약할 수 있어요?",
+     "br": "puedo + 원형 = ~해도 돼요? · para + 시간 = ~시로",
+     "es": "¿Puedo reservar una mesa para las dos?",
+     "tag": "시험",
+     "pr": "뿌[에]도 레세르[바]르 [우]나 [메]사 [빠]라 라스 [도]스"
+    },
+    {
+     "ko": "저는 밤 11시에 가게에서 나와요.",
+     "br": "salgo 나 나간다 · de + el = del · 밤 ~시 = de la noche",
+     "es": "Salgo del restaurante a las once de la noche.",
+     "tag": "시험",
+     "pr": "[살]고 델 레스따우[란]떼 아 라스 [온]세 데 라 [노]체"
+    },
+    {
+     "ko": "토요일에 다시 올게요.",
+     "br": "vuelvo 나 돌아온다 · 현재형으로 가까운 미래 · el sábado 이번 토요일",
+     "es": "Vuelvo el sábado.",
+     "tag": "시험",
+     "pr": "부[엘]보 엘 [사]바도"
+    }
+   ],
+   "listen": "¿Qué hora es? · ahorita · a las ___ · los lunes · Hasta luego",
+   "words": [
+    {
+     "es": "la hora",
+     "pr": "라 [오]라",
+     "m": "시간, ~시",
+     "tip": "‘시간(여유)’ 자체는 el tiempo",
+     "ex": [
+      "Una hora más.",
+      "[우]나 [오]라 [마]스",
+      "한 시간 더."
+     ]
+    },
+    {
+     "es": "el minuto",
+     "pr": "엘 미[누]또",
+     "m": "분",
+     "ex": [
+      "Cinco minutos, por favor.",
+      "[싱]꼬 미[누]또스, 뽀르 파[보]르",
+      "5분만요."
+     ]
+    },
+    {
+     "es": "la mañana · la tarde · la noche",
+     "pr": "라 마[냐]나 · 라 [따]르데 · 라 [노]체",
+     "m": "아침 · 오후 · 밤",
+     "tip": "오전 10시 = las diez de la mañana",
+     "ex": [
+      "Abrimos por la tarde.",
+      "아브[리]모스 뽀르 라 [따]르데",
+      "오후에 열어요."
+     ]
+    },
+    {
+     "es": "mañana",
+     "pr": "마[냐]나",
+     "m": "내일",
+     "tip": "la 가 붙으면 «아침»",
+     "ex": [
+      "Mañana no abrimos.",
+      "마[냐]나 노 아브[리]모스",
+      "내일은 안 열어요."
+     ]
+    },
+    {
+     "es": "ayer",
+     "pr": "아[예]르",
+     "m": "어제",
+     "ex": [
+      "Ayer cerramos temprano.",
+      "아[예]르 세[라]모스 뗌쁘[라]노",
+      "어제 일찍 닫았어요."
+     ]
+    },
+    {
+     "es": "la semana · el fin de semana",
+     "pr": "라 세[마]나 · 엘 [핀] 데 세[마]나",
+     "m": "주 · 주말",
+     "ex": [
+      "Trabajo toda la semana.",
+      "뜨라[바]호 [또]다 라 세[마]나",
+      "일주일 내내 일해요."
+     ]
+    },
+    {
+     "es": "abierto · cerrado",
+     "pr": "아비[에]르또 · 세[라]도",
+     "m": "열린 · 닫힌",
+     "tip": "가게 문 팻말",
+     "ex": [
+      "Está cerrado.",
+      "에스[따] 세[라]도",
+      "닫혀 있어요."
+     ]
+    },
+    {
+     "es": "el horario",
+     "pr": "엘 오[라]리오",
+     "m": "영업시간, 시간표",
+     "ex": [
+      "¿Cuál es su horario?",
+      "꾸[알] 에스 수 오[라]리오",
+      "영업시간이 어떻게 돼요?"
+     ]
+    },
+    {
+     "es": "la reservación",
+     "tag": "MX",
+     "pr": "라 레세르바시[온]",
+     "m": "예약",
+     "tip": "스페인·교재 la reserva",
+     "ex": [
+      "Tengo una reservación.",
+      "[뗑]고 [우]나 레세르바시[온]",
+      "예약했어요."
+     ]
+    },
+    {
+     "es": "en punto",
+     "pr": "엔 [뿐]또",
+     "m": "정각",
+     "ex": [
+      "A las nueve en punto.",
+      "아 라스 누[에]베 엔 [뿐]또",
+      "9시 정각에."
+     ]
+    },
+    {
+     "es": "el mediodía",
+     "pr": "엘 메디오[디]아",
+     "m": "정오, 낮 12시",
+     "ex": [
+      "Llego al mediodía.",
+      "[예]고 알 메디오[디]아",
+      "정오에 도착해요."
+     ]
+    },
+    {
+     "es": "a tiempo",
+     "pr": "아 띠[엠]뽀",
+     "m": "제시간에",
+     "ex": [
+      "Siempre llego a tiempo.",
+      "시[엠]쁘레 [예]고 아 띠[엠]뽀",
+      "저는 늘 제시간에 와요."
+     ]
+    }
+   ]
+  },
+  {
+   "code": "MX-D04",
+   "day": "04",
+   "title": "식당 주문 — 시키고, 더 달라 하고, 계산",
+   "scene": "점심, 동네 타코집",
+   "dialogue": [
+    [
+     "종업원",
+     "Buenas tardes, joven. ¿Qué le traigo?",
+     "부[에]나스 [따]르데스, [호]벤. 께 레 뜨[라]이고?",
+     "안녕하세요, 손님. 뭐 갖다 드릴까요?"
+    ],
+    [
+     "나",
+     "Quiero tres tacos al pastor, por favor.",
+     "끼[에]로 뜨[레]스 [따]꼬스 알 빠스[또]르, 뽀르 파[보]르.",
+     "알 파스토르 타코 세 개 주세요."
+    ],
+    [
+     "종업원",
+     "¿Con todo?",
+     "꼰 [또]도?",
+     "다 넣어 드려요?"
+    ],
+    [
+     "나",
+     "Sí, con todo. ¿Me trae un agua de horchata?",
+     "[시], 꼰 [또]도. 메 뜨[라]에 운 [아]구아 데 오르[차]따?",
+     "네, 다 넣어서요. 오르차타 한 잔 주실래요?"
+    ],
+    [
+     "종업원",
+     "¿Algo más?",
+     "[알]고 [마]스?",
+     "더 필요한 거 있으세요?"
+    ],
+    [
+     "나",
+     "No, gracias. Nada más.",
+     "[노], 그[라]시아스. [나]다 [마]스.",
+     "아뇨, 고마워요. 그거면 돼요."
+    ],
+    [
+     "종업원",
+     "Aquí están sus tacos. ¡Provecho!",
+     "아[끼] 에스[딴] 수스 [따]꼬스. 쁘로[베]초!",
+     "타코 나왔습니다. 맛있게 드세요!"
+    ],
+    [
+     "나",
+     "Gracias. ¿Tienen salsa verde?",
+     "그[라]시아스. 띠[에]넨 [살]사 [베]르데?",
+     "고마워요. 초록 살사 있어요?"
+    ],
+    [
+     "종업원",
+     "Sí, pero pica mucho.",
+     "[시], [뻬]로 [삐]까 [무]초.",
+     "네, 근데 많이 매워요."
+    ],
+    [
+     "나",
+     "Joven, la cuenta, por favor.",
+     "[호]벤, 라 꾸[엔]따, 뽀르 파[보]르.",
+     "저기요, 계산서 주세요."
+    ],
+    [
+     "종업원",
+     "Ahorita se la traigo.",
+     "아오[리]따 세 라 뜨[라]이고.",
+     "금방 갖다 드릴게요."
+    ],
+    [
+     "나",
+     "Gracias. ¡Todo muy rico!",
+     "그[라]시아스. [또]도 [무]이 [리]꼬!",
+     "고마워요. 다 맛있었어요!"
+    ]
+   ],
+   "words": [
+    {
+     "es": "la mesa",
+     "pr": "라 [메]사",
+     "m": "테이블, 자리",
+     "ex": [
+      "Mesa para dos.",
+      "[메]사 [빠]라 [도]스",
+      "두 명이요."
+     ]
+    },
+    {
+     "es": "el mesero · la mesera",
+     "pr": "엘 메[세]로 · 라 메[세]라",
+     "m": "종업원",
+     "tip": "부를 땐 «joven» · 스페인에선 camarero",
+     "ex": [
+      "El mesero es amable.",
+      "엘 메[세]로 에스 아[마]블레",
+      "종업원이 친절해."
+     ]
+    },
+    {
+     "es": "el taco",
+     "pr": "엘 [따]꼬",
+     "m": "타코",
+     "ex": [
+      "Dos tacos de pollo.",
+      "[도]스 [따]꼬스 데 [뽀]요",
+      "닭고기 타코 두 개요."
+     ]
+    },
+    {
+     "es": "el agua",
+     "pr": "엘 [아]구아",
+     "m": "물",
+     "tip": "여성명사지만 el · agua de horchata/jamaica = 쌀·꽃 음료",
+     "ex": [
+      "Un agua, por favor.",
+      "운 [아]구아, 뽀르 파[보]르",
+      "물 한 잔 주세요."
+     ]
+    },
+    {
+     "es": "el refresco",
+     "pr": "엘 레프[레]스꼬",
+     "m": "탄산음료",
+     "ex": [
+      "¿Qué refrescos tienen?",
+      "께 레프[레]스꼬스 띠[에]넨",
+      "음료 뭐 있어요?"
+     ]
+    },
+    {
+     "es": "la propina",
+     "pr": "라 쁘로[삐]나",
+     "m": "팁",
+     "tip": "보통 10~15%",
+     "ex": [
+      "¿La propina está incluida?",
+      "라 쁘로[삐]나 에스[따] 잉끌루[이]다",
+      "팁 포함이에요?"
+     ]
+    },
+    {
+     "es": "picante",
+     "pr": "삐[깐]떼",
+     "m": "매운",
+     "tip": "«¿Pica?» 매워요?",
+     "ex": [
+      "Esta salsa es muy picante.",
+      "[에]스따 [살]사 에스 [무]이 삐[깐]떼",
+      "이 살사 아주 매워."
+     ]
+    },
+    {
+     "es": "con todo",
+     "tag": "MX",
+     "pr": "꼰 [또]도",
+     "m": "다 넣어서 (고수+양파)",
+     "tip": "타코 주문할 때",
+     "ex": [
+      "Dos tacos con todo.",
+      "[도]스 [따]꼬스 꼰 [또]도",
+      "타코 두 개, 다 넣어서요."
+     ]
+    },
+    {
+     "es": "rico · rica",
+     "pr": "[리]꼬 · [리]까",
+     "m": "맛있는",
+     "tip": "시험 글엔 delicioso 도",
+     "ex": [
+      "¡Qué rico!",
+      "께 [리]꼬",
+      "맛있다!"
+     ]
+    },
+    {
+     "es": "la salsa",
+     "pr": "라 [살]사",
+     "m": "소스, 살사",
+     "tip": "verde 초록 · roja 빨강",
+     "ex": [
+      "La salsa roja pica más.",
+      "라 [살]사 [로]하 [삐]까 [마]스",
+      "빨간 살사가 더 매워."
+     ]
+    },
+    {
+     "es": "el pollo · la carne",
+     "pr": "엘 [뽀]요 · 라 [까]르네",
+     "m": "닭고기 · (소)고기",
+     "tip": "돼지고기 MX puerco",
+     "ex": [
+      "Sin carne, por favor.",
+      "신 [까]르네, 뽀르 파[보]르",
+      "고기 빼고요."
+     ]
+    },
+    {
+     "es": "el menú",
+     "pr": "엘 메[누]",
+     "m": "메뉴, 메뉴판",
+     "tip": "la carta 도 같은 뜻",
+     "ex": [
+      "El menú, por favor.",
+      "엘 메[누], 뽀르 파[보]르",
+      "메뉴판 주세요."
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "querer",
+     "pr": "께[레]르",
+     "m": "원하다 · e→ie",
+     "pres": [
+      "!quiero|끼[에]로",
+      "!quieres|끼[에]레스",
+      "!quiere|끼[에]레",
+      "queremos|께[레]모스",
+      "!quieren|끼[에]렌"
+     ],
+     "past": [
+      "!quise|[끼]세",
+      "!quisiste|끼[시]스떼",
+      "!quiso|[끼]소",
+      "!quisimos|끼[시]모스",
+      "!quisieron|끼시[에]론"
+     ]
+    },
+    {
+     "inf": "comer",
+     "pr": "꼬[메]르",
+     "m": "먹다 · 규칙 -er",
+     "pres": [
+      "como|[꼬]모",
+      "comes|[꼬]메스",
+      "come|[꼬]메",
+      "comemos|꼬[메]모스",
+      "comen|[꼬]멘"
+     ],
+     "past": [
+      "comí|꼬[미]",
+      "comiste|꼬[미]스떼",
+      "comió|꼬미[오]",
+      "comimos|꼬[미]모스",
+      "comieron|꼬미[에]론"
+     ]
+    },
+    {
+     "inf": "tomar",
+     "pr": "또[마]르",
+     "m": "마시다, 타다 · 규칙 -ar",
+     "pres": [
+      "tomo|[또]모",
+      "tomas|[또]마스",
+      "toma|[또]마",
+      "tomamos|또[마]모스",
+      "toman|[또]만"
+     ],
+     "past": [
+      "tomé|또[메]",
+      "tomaste|또[마]스떼",
+      "tomó|또[모]",
+      "tomamos|또[마]모스",
+      "tomaron|또[마]론"
+     ]
+    },
+    {
+     "inf": "pedir",
+     "pr": "뻬[디]르",
+     "m": "주문하다, 부탁하다 · e→i",
+     "pres": [
+      "!pido|[삐]도",
+      "!pides|[삐]데스",
+      "!pide|[삐]데",
+      "pedimos|뻬[디]모스",
+      "!piden|[삐]덴"
+     ],
+     "past": [
+      "pedí|뻬[디]",
+      "pediste|뻬[디]스떼",
+      "!pidió|삐디[오]",
+      "pedimos|뻬[디]모스",
+      "!pidieron|삐디[에]론"
+     ]
+    },
+    {
+     "inf": "traer",
+     "pr": "뜨라[에]르",
+     "m": "가져오다 · 불규칙",
+     "pres": [
+      "!traigo|뜨[라]이고",
+      "traes|뜨[라]에스",
+      "trae|뜨[라]에",
+      "traemos|뜨라[에]모스",
+      "traen|뜨[라]엔"
+     ],
+     "past": [
+      "!traje|뜨[라]헤",
+      "!trajiste|뜨라[히]스떼",
+      "!trajo|뜨[라]호",
+      "!trajimos|뜨라[히]모스",
+      "!trajeron|뜨라[헤]론"
+     ]
+    },
+    {
+     "inf": "beber",
+     "pr": "베[베]르",
+     "m": "마시다 · 규칙 -er",
+     "pres": [
+      "bebo|[베]보",
+      "bebes|[베]베스",
+      "bebe|[베]베",
+      "bebemos|베[베]모스",
+      "beben|[베]벤"
+     ],
+     "past": [
+      "bebí|베[비]",
+      "bebiste|베[비]스떼",
+      "bebió|베비[오]",
+      "bebimos|베[비]모스",
+      "bebieron|베비[에]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**더 공손히** — {Quiero…} 도 OK · 더 부드럽게 {Quisiera…} ((끼시[에]라)) ~하고 싶은데요",
+    "**tomar vs beber** — 멕시코는 마실 때 거의 {tomar}. {beber} 는 글말·시험 쓰기에 OK",
+    "**-er 규칙** — 현재 -o -es -e -emos -en · 과거 -í -iste -ió -imos -ieron",
+    "**traer vs llevar** — 여기로 가져오면 {traer} · 가져가면 {llevar} ({para llevar} 포장)"
+   ],
+   "expr": [
+    {
+     "es": "¿Me trae…?",
+     "tag": "시험",
+     "pr": "메 뜨[라]에",
+     "m": "~ 갖다 주시겠어요?",
+     "y": "손님이 쓰는 공손한 부탁. ¿Me da…? 도 같음.",
+     "ex": [
+      "¿Me trae salsa?",
+      "메 뜨[라]에 [살]사",
+      "살사 주실래요?"
+     ]
+    },
+    {
+     "es": "La cuenta, por favor.",
+     "tag": "시험",
+     "pr": "라 꾸[엔]따, 뽀르 파[보]르",
+     "m": "계산서 주세요.",
+     "y": "멀리서는 허공에 서명하는 손짓으로도 통함.",
+     "ex": [
+      "Joven, la cuenta.",
+      "[호]벤, 라 꾸[엔]따",
+      "저기요, 계산서요."
+     ]
+    },
+    {
+     "es": "¿Algo más? — Nada más.",
+     "pr": "[알]고 [마]스 · [나]다 [마]스",
+     "m": "더 필요한 거? — 그거면 돼요.",
+     "y": "식당·가게 어디서나 듣는 말.",
+     "ex": [
+      "Es todo, gracias.",
+      "에스 [또]도, 그[라]시아스",
+      "그게 다예요."
+     ]
+    },
+    {
+     "es": "¡Provecho!",
+     "tag": "MX",
+     "pr": "쁘로[베]초",
+     "m": "맛있게 드세요!",
+     "y": "남이 먹고 있을 때 지나가며 하는 인사. 정식은 ¡Buen provecho!",
+     "ex": [
+      "—¡Provecho! —Gracias.",
+      "쁘로[베]초 · 그[라]시아스",
+      "—맛있게 드세요! —고마워요."
+     ]
+    },
+    {
+     "es": "¿Para llevar o para comer aquí?",
+     "pr": "[빠]라 예[바]르 오 [빠]라 꼬[메]르 아[끼]",
+     "m": "포장이세요, 드시고 가세요?",
+     "y": "가게에서 매일 쓰는 말. 대답은 앞부분만.",
+     "ex": [
+      "Para llevar, por favor.",
+      "[빠]라 예[바]르, 뽀르 파[보]르",
+      "포장이요."
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "알 파스토르 타코 세 개 주세요.",
+     "br": "quiero + 물건 + por favor = 주문 기본형",
+     "es": "Quiero tres tacos al pastor, por favor.",
+     "pr": "끼[에]로 뜨[레]스 [따]꼬스 알 빠스[또]르, 뽀르 파[보]르"
+    },
+    {
+     "ko": "안 맵게 해 주세요.",
+     "br": "sin ~없이 ↔ con ~와 함께",
+     "es": "Sin picante, por favor.",
+     "pr": "신 삐[깐]떼, 뽀르 파[보]르"
+    },
+    {
+     "ko": "뭐 추천해 주시겠어요?",
+     "br": "recomendar e→ie · me 나에게 · 존댓말 3인칭",
+     "es": "¿Qué me recomienda?",
+     "tag": "시험",
+     "pr": "께 메 레꼬미[엔]다"
+    },
+    {
+     "ko": "어제 친구랑 타코 먹었어.",
+     "br": "ayer 어제 + 과거 comí 내가 먹었다",
+     "es": "Ayer comí tacos con un amigo.",
+     "tag": "시험",
+     "pr": "아[예]르 꼬[미] [따]꼬스 꼰 운 아[미]고"
+    },
+    {
+     "ko": "종업원이 메뉴판을 갖다줬어요.",
+     "br": "trajo 그가 가져왔다 · traer 과거는 traj- 로 바뀜",
+     "es": "El mesero trajo el menú.",
+     "tag": "시험",
+     "pr": "엘 메[세]로 뜨[라]호 엘 메[누]"
+    },
+    {
+     "ko": "저는 맥주 안 마셔요.",
+     "br": "no + 동사 = 안 ~해 · 일상에선 tomar 도 OK",
+     "es": "Yo no bebo cerveza.",
+     "tag": "시험",
+     "pr": "[요] 노 [베]보 세르[베]사"
+    }
+   ],
+   "listen": "joven · ¿Algo más? · la cuenta · con todo · ¡Provecho!"
+  },
+  {
+   "code": "MX-D05",
+   "day": "05",
+   "title": "가게·돈 — 값 묻고, 사고, 내기",
+   "scene": "아침 시장에서 식당 장보기",
+   "dialogue": [
+    [
+     "나",
+     "Buenos días. ¿Cuánto cuesta el kilo de cebolla?",
+     "부[에]노스 [디]아스. 꾸[안]또 꾸[에]스따 엘 [낄]로 데 세[보]야?",
+     "안녕하세요. 양파 1킬로에 얼마예요?"
+    ],
+    [
+     "상인",
+     "Veinticinco pesos, jefe.",
+     "베인띠[싱]꼬 [뻬]소스, [헤]페.",
+     "25페소요, 사장님."
+    ],
+    [
+     "나",
+     "Necesito dos kilos. ¿Y el chile?",
+     "네세[시]또 [도]스 [낄]로스. 이 엘 [칠]레?",
+     "2킬로 필요해요. 고추는요?"
+    ],
+    [
+     "상인",
+     "Cincuenta el kilo.",
+     "신꾸[엔]따 엘 [낄]로.",
+     "1킬로에 50이요."
+    ],
+    [
+     "나",
+     "Un kilo, por favor. ¿Cuánto es todo?",
+     "운 [낄]로, 뽀르 파[보]르. 꾸[안]또 에스 [또]도?",
+     "1킬로 주세요. 전부 얼마예요?"
+    ],
+    [
+     "상인",
+     "Son cien pesos. ¿Va a pagar con tarjeta?",
+     "[손] 시[엔] [뻬]소스. [바] 아 빠[가]르 꼰 따르[헤]따?",
+     "100페소예요. 카드로 내실 거예요?"
+    ],
+    [
+     "나",
+     "No, en efectivo. ¿Tiene cambio de quinientos?",
+     "[노], 엔 에펙[띠]보. 띠[에]네 [깜]비오 데 끼니[엔]또스?",
+     "아뇨, 현금이요. 500 거슬러 줄 수 있어요?"
+    ],
+    [
+     "상인",
+     "Sí, aquí tiene su cambio.",
+     "[시], 아[끼] 띠[에]네 수 [깜]비오.",
+     "네, 여기 거스름돈이요."
+    ],
+    [
+     "나",
+     "¿Vende aguacate también?",
+     "[벤]데 아구아[까]떼 땀비[엔]?",
+     "아보카도도 팔아요?"
+    ],
+    [
+     "상인",
+     "Aquí no. Allá venden.",
+     "아[끼] [노]. 아[야] [벤]덴.",
+     "여긴 없어요. 저기서 팔아요."
+    ],
+    [
+     "나",
+     "Gracias. ¿Mañana abre?",
+     "그[라]시아스. 마[냐]나 [아]브레?",
+     "고마워요. 내일 열어요?"
+    ],
+    [
+     "상인",
+     "Sí, todos los días. ¡Que le vaya bien!",
+     "[시], [또]도스 로스 [디]아스. 께 레 [바]야 비[엔]!",
+     "네, 매일요. 잘 가세요!"
+    ]
+   ],
+   "words": [
+    {
+     "es": "el peso",
+     "pr": "엘 [뻬]소",
+     "m": "페소 (멕시코 돈)",
+     "tip": "$ 표시 = 페소 · 달러는 dólar",
+     "ex": [
+      "Son cien pesos.",
+      "[손] 시[엔] [뻬]소스",
+      "100페소예요."
+     ]
+    },
+    {
+     "es": "el efectivo",
+     "pr": "엘 에펙[띠]보",
+     "m": "현금",
+     "ex": [
+      "Solo efectivo.",
+      "[솔]로 에펙[띠]보",
+      "현금만 받아요."
+     ]
+    },
+    {
+     "es": "la tarjeta",
+     "pr": "라 따르[헤]따",
+     "m": "카드",
+     "ex": [
+      "¿Aceptan tarjeta?",
+      "아[셉]딴 따르[헤]따",
+      "카드 돼요?"
+     ]
+    },
+    {
+     "es": "el cambio",
+     "pr": "엘 [깜]비오",
+     "m": "거스름돈, 잔돈",
+     "tip": "큰 지폐 내면 «¿No tiene cambio?» 자주 들음",
+     "ex": [
+      "No tengo cambio.",
+      "노 [뗑]고 [깜]비오",
+      "잔돈이 없어요."
+     ]
+    },
+    {
+     "es": "barato · caro",
+     "pr": "바[라]또 · [까]로",
+     "m": "싼 · 비싼",
+     "ex": [
+      "Está muy caro.",
+      "에스[따] [무]이 [까]로",
+      "너무 비싸요."
+     ]
+    },
+    {
+     "es": "el kilo · medio kilo",
+     "pr": "엘 [낄]로 · [메]디오 [낄]로",
+     "m": "1킬로 · 반 킬로",
+     "ex": [
+      "Medio kilo de tomate.",
+      "[메]디오 [낄]로 데 또[마]떼",
+      "토마토 반 킬로요."
+     ]
+    },
+    {
+     "es": "cincuenta · cien · quinientos",
+     "pr": "신꾸[엔]따 · 시[엔] · 끼니[엔]또스",
+     "m": "50 · 100 · 500",
+     "tip": "200 doscientos",
+     "ex": [
+      "Un billete de quinientos.",
+      "운 비[예]떼 데 끼니[엔]또스",
+      "500페소 지폐 한 장."
+     ]
+    },
+    {
+     "es": "la tiendita",
+     "tag": "MX",
+     "pr": "라 띠엔[디]따",
+     "m": "동네 구멍가게",
+     "tip": "큰 마트는 el súper",
+     "ex": [
+      "Voy a la tiendita.",
+      "[보]이 아 라 띠엔[디]따",
+      "가게 다녀올게."
+     ]
+    },
+    {
+     "es": "el mercado",
+     "pr": "엘 메르[까]도",
+     "m": "시장",
+     "tip": "지붕 있는 큰 상설 시장",
+     "ex": [
+      "El mercado abre a las seis.",
+      "엘 메르[까]도 [아]브레 아 라스 [세]이스",
+      "시장은 6시에 열어요."
+     ]
+    },
+    {
+     "es": "el tianguis",
+     "tag": "MX",
+     "pr": "엘 띠[앙]기스",
+     "m": "요일 장터",
+     "tip": "정해진 요일에 길에 서는 노점 장",
+     "ex": [
+      "Los martes hay tianguis.",
+      "로스 [마]르떼스 [아]이 띠[앙]기스",
+      "화요일마다 장이 서요."
+     ]
+    },
+    {
+     "es": "el aguacate",
+     "pr": "엘 아구아[까]떼",
+     "m": "아보카도",
+     "tip": "과카몰레 재료",
+     "ex": [
+      "El aguacate está caro.",
+      "엘 아구아[까]떼 에스[따] [까]로",
+      "아보카도가 비싸요."
+     ]
+    },
+    {
+     "es": "la cebolla · el ajo",
+     "pr": "라 세[보]야 · 엘 [아]호",
+     "m": "양파 · 마늘",
+     "ex": [
+      "Un kilo de ajo, por favor.",
+      "운 [낄]로 데 [아]호, 뽀르 파[보]르",
+      "마늘 1킬로 주세요."
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "pagar",
+     "pr": "빠[가]르",
+     "m": "내다, 지불하다 · -ar",
+     "pres": [
+      "pago|[빠]고",
+      "pagas|[빠]가스",
+      "paga|[빠]가",
+      "pagamos|빠[가]모스",
+      "pagan|[빠]간"
+     ],
+     "past": [
+      "!pagué|빠[게]",
+      "pagaste|빠[가]스떼",
+      "pagó|빠[고]",
+      "pagamos|빠[가]모스",
+      "pagaron|빠[가]론"
+     ]
+    },
+    {
+     "inf": "necesitar",
+     "pr": "네세시[따]르",
+     "m": "필요하다 · 규칙 -ar",
+     "pres": [
+      "necesito|네세[시]또",
+      "necesitas|네세[시]따스",
+      "necesita|네세[시]따",
+      "necesitamos|네세시[따]모스",
+      "necesitan|네세[시]딴"
+     ],
+     "past": [
+      "necesité|네세시[떼]",
+      "necesitaste|네세시[따]스떼",
+      "necesitó|네세시[또]",
+      "necesitamos|네세시[따]모스",
+      "necesitaron|네세시[따]론"
+     ]
+    },
+    {
+     "inf": "comprar",
+     "pr": "꼼쁘[라]르",
+     "m": "사다 · 규칙 -ar",
+     "pres": [
+      "compro|[꼼]쁘로",
+      "compras|[꼼]쁘라스",
+      "compra|[꼼]쁘라",
+      "compramos|꼼쁘[라]모스",
+      "compran|[꼼]쁘란"
+     ],
+     "past": [
+      "compré|꼼쁘[레]",
+      "compraste|꼼쁘[라]스떼",
+      "compró|꼼쁘[로]",
+      "compramos|꼼쁘[라]모스",
+      "compraron|꼼쁘[라]론"
+     ]
+    },
+    {
+     "inf": "dar",
+     "pr": "[다]르",
+     "m": "주다 · 불규칙",
+     "pres": [
+      "!doy|[도]이",
+      "das|[다]스",
+      "da|[다]",
+      "damos|[다]모스",
+      "dan|[단]"
+     ],
+     "past": [
+      "!di|[디]",
+      "!diste|[디]스떼",
+      "!dio|디[오]",
+      "!dimos|[디]모스",
+      "!dieron|디[에]론"
+     ]
+    },
+    {
+     "inf": "vender",
+     "pr": "벤[데]르",
+     "m": "팔다 · 규칙 -er",
+     "pres": [
+      "vendo|[벤]도",
+      "vendes|[벤]데스",
+      "vende|[벤]데",
+      "vendemos|벤[데]모스",
+      "venden|[벤]덴"
+     ],
+     "past": [
+      "vendí|벤[디]",
+      "vendiste|벤[디]스떼",
+      "vendió|벤디[오]",
+      "vendimos|벤[디]모스",
+      "vendieron|벤디[에]론"
+     ]
+    },
+    {
+     "inf": "buscar",
+     "pr": "부스[까]르",
+     "m": "찾다 · 과거 yo c→qu",
+     "pres": [
+      "busco|[부]스꼬",
+      "buscas|[부]스까스",
+      "busca|[부]스까",
+      "buscamos|부스[까]모스",
+      "buscan|[부]스깐"
+     ],
+     "past": [
+      "!busqué|부스[께]",
+      "buscaste|부스[까]스떼",
+      "buscó|부스[꼬]",
+      "buscamos|부스[까]모스",
+      "buscaron|부스[까]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**cuesta / cuestan** — 1개 {¿Cuánto cuesta?} · 여러 개 {¿Cuánto cuestan?} (costar o→ue)",
+    "**pagué** — 과거 yo 만 g→gu («게» 소리 유지). {llegué} 와 같은 규칙",
+    "**¿Me da…?** — dar 로 공손하게 사기: {¿Me da un kilo?} 1킬로 주세요",
+    "**busqué** — 과거 yo 만 c→qu («께» 소리 유지) · {pagué} 와 같은 짝"
+   ],
+   "expr": [
+    {
+     "es": "¿Cuánto cuesta?",
+     "tag": "시험",
+     "pr": "꾸[안]또 꾸[에]스따",
+     "m": "얼마예요?",
+     "y": "전부 합치면 ¿Cuánto es (todo)?",
+     "ex": [
+      "Cuesta veinte pesos.",
+      "꾸[에]스따 [베]인떼 [뻬]소스",
+      "20페소."
+     ]
+    },
+    {
+     "es": "en efectivo · con tarjeta",
+     "tag": "시험",
+     "pr": "엔 에펙[띠]보 · 꼰 따르[헤]따",
+     "m": "현금으로 · 카드로",
+     "y": "en 과 con, 앞말이 다름에 주의.",
+     "ex": [
+      "Pago en efectivo.",
+      "[빠]고 엔 에펙[띠]보",
+      "현금으로 낼게요."
+     ]
+    },
+    {
+     "es": "¿Tiene cambio?",
+     "pr": "띠[에]네 [깜]비오",
+     "m": "잔돈 있어요?",
+     "y": "500 같은 큰 지폐를 내기 전에 먼저 묻기.",
+     "ex": [
+      "Sí, ¿de cuánto?",
+      "[시], 데 꾸[안]또",
+      "네, 얼마짜리요?"
+     ]
+    },
+    {
+     "es": "Aquí tiene.",
+     "tag": "시험",
+     "pr": "아[끼] 띠[에]네",
+     "m": "여기 있어요. (건넬 때)",
+     "y": "돈·물건 건넬 때. 친구에겐 Aquí tienes.",
+     "ex": [
+      "Aquí tiene: cien pesos.",
+      "아[끼] 띠[에]네: 시[엔] [뻬]소스",
+      "여기요, 100페소."
+     ]
+    },
+    {
+     "es": "¡Que le vaya bien!",
+     "tag": "MX",
+     "pr": "께 레 [바]야 비[엔]",
+     "m": "잘 가세요!",
+     "y": "가게에서 손님 보낼 때. 친구에겐 ¡Que te vaya bien!",
+     "ex": [
+      "Gracias, igualmente.",
+      "그[라]시아스, 이구알[멘]떼",
+      "고마워요, 사장님도요."
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "이거 얼마예요?",
+     "br": "esto 이것 · 가리키면서 말하면 끝",
+     "es": "¿Cuánto cuesta esto?",
+     "tag": "시험",
+     "pr": "꾸[안]또 꾸[에]스따 [에]스또"
+    },
+    {
+     "ko": "너무 비싸요. 좀 깎아 주실래요?",
+     "br": "hacer un descuento 할인해 주다 · 시장·노점에서",
+     "es": "Está muy caro. ¿Me hace un descuento?",
+     "pr": "에스[따] [무]이 [까]로. 메 [아]세 운 데스꾸[엔]또"
+    },
+    {
+     "ko": "양파 2킬로 필요해요.",
+     "br": "necesito + 양 + de + 물건",
+     "es": "Necesito dos kilos de cebolla.",
+     "tag": "시험",
+     "pr": "네세[시]또 [도]스 [낄]로스 데 세[보]야"
+    },
+    {
+     "ko": "어제 시장에서 채소를 샀어요.",
+     "br": "compré 내가 샀다 · el mercado 시장 · verduras 채소",
+     "es": "Ayer compré verduras en el mercado.",
+     "tag": "시험",
+     "pr": "아[예]르 꼼쁘[레] 베르[두]라스 엔 엘 메르[까]도"
+    },
+    {
+     "ko": "이 가게는 채소를 싸게 팔아요.",
+     "br": "vende 판다 · 형용사도 복수로 baratas",
+     "es": "Esta tienda vende verduras baratas.",
+     "tag": "시험",
+     "pr": "[에]스따 띠[엔]다 [벤]데 베르[두]라스 바[라]따스"
+    },
+    {
+     "ko": "좋고 싼 고추를 찾고 있어요.",
+     "br": "busco 나 찾는다 · 물건 앞엔 a 없음 (사람 찾을 때만 a)",
+     "es": "Busco chile bueno y barato.",
+     "pr": "[부]스꼬 [칠]레 부[에]노 이 바[라]또"
+    }
+   ],
+   "listen": "jefe · ¿Cuánto? · efectivo · cambio · ¡Que le vaya bien!"
+  },
+  {
+   "code": "MX-D06",
+   "day": "06",
+   "title": "가족·사람 — 나이, 생김새, 좋아하는 것",
+   "scene": "직원이 가족 사진을 보여 줌",
+   "dialogue": [
+    [
+     "직원",
+     "Mire, jefe, es mi familia.",
+     "[미]레, [헤]페, 에스 미 파[밀]리아.",
+     "보세요 사장님, 우리 가족이에요."
+    ],
+    [
+     "나",
+     "¡Qué bonita! ¿Quién es ella?",
+     "께 보[니]따! 끼[엔] 에스 [에]야?",
+     "보기 좋다! 이분은 누구야?"
+    ],
+    [
+     "직원",
+     "Es mi mamá. Tiene cincuenta años.",
+     "에스 미 마[마]. 띠[에]네 신꾸[엔]따 [아]뇨스.",
+     "우리 엄마예요. 쉰 살이에요."
+    ],
+    [
+     "나",
+     "¡Está muy joven! ¿Y él?",
+     "에스[따] [무]이 [호]벤! 이 [엘]?",
+     "엄청 젊어 보이신다! 이 사람은?"
+    ],
+    [
+     "직원",
+     "Mi hermano menor. Es alto y muy simpático.",
+     "미 에르[마]노 메[노]르. 에스 [알]또 이 [무]이 심[빠]띠꼬.",
+     "제 남동생이에요. 키 크고 성격 좋아요."
+    ],
+    [
+     "나",
+     "¿Y tú tienes hijos?",
+     "이 [뚜] 띠[에]네스 [이]호스?",
+     "너는 아이 있어?"
+    ],
+    [
+     "직원",
+     "Sí, una niña de cinco años. Le gusta mucho el kimchi.",
+     "[시], [우]나 [니]냐 데 [싱]꼬 [아]뇨스. 레 [구]스따 [무]초 엘 [낌]치.",
+     "네, 다섯 살 딸이요. 김치를 엄청 좋아해요."
+    ],
+    [
+     "나",
+     "¡Qué padre! A mí también me gusta.",
+     "께 [빠]드레! 아 [미] 땀비[엔] 메 [구]스따.",
+     "멋지다! 나도 좋아해."
+    ],
+    [
+     "나",
+     "¿Qué hacen juntos los domingos?",
+     "께 [아]센 [훈]또스 로스 도[밍]고스?",
+     "일요일엔 다 같이 뭐 해?"
+    ],
+    [
+     "직원",
+     "Vemos películas y mi papá cocina.",
+     "[베]모스 뻴[리]꿀라스 이 미 빠[빠] 꼬[시]나.",
+     "영화 보고, 아빠가 요리해요."
+    ],
+    [
+     "나",
+     "¡Qué bonito! Mi familia está en Corea.",
+     "께 보[니]또! 미 파[밀]리아 에스[따] 엔 꼬[레]아.",
+     "좋다! 우리 가족은 한국에 있어."
+    ],
+    [
+     "직원",
+     "¿La extraña, jefe?",
+     "라 엑스뜨[라]냐, [헤]페?",
+     "가족 보고 싶으세요, 사장님?"
+    ]
+   ],
+   "words": [
+    {
+     "es": "la familia",
+     "pr": "라 파[밀]리아",
+     "m": "가족",
+     "ex": [
+      "Mi familia vive en Corea.",
+      "미 파[밀]리아 [비]베 엔 꼬[레]아",
+      "가족은 한국에 살아요."
+     ]
+    },
+    {
+     "es": "el papá · la mamá",
+     "pr": "엘 빠[빠] · 라 마[마]",
+     "m": "아빠 · 엄마",
+     "tip": "어른도 씀 · 격식 글에는 padre · madre",
+     "ex": [
+      "Mi mamá cocina muy bien.",
+      "미 마[마] 꼬[시]나 [무]이 비[엔]",
+      "엄마는 요리를 잘해."
+     ]
+    },
+    {
+     "es": "el hermano · la hermana",
+     "pr": "엘 에르[마]노 · 라 에르[마]나",
+     "m": "형제 · 자매",
+     "tip": "위는 mayor, 아래는 menor",
+     "ex": [
+      "Tengo una hermana mayor.",
+      "[뗑]고 [우]나 에르[마]나 마[요]르",
+      "누나(언니)가 있어요."
+     ]
+    },
+    {
+     "es": "el hijo · la hija",
+     "pr": "엘 [이]호 · 라 [이]하",
+     "m": "아들 · 딸",
+     "tip": "hijos = 자녀(아들딸 모두)",
+     "ex": [
+      "Tengo dos hijos.",
+      "[뗑]고 [도]스 [이]호스",
+      "아이가 둘이에요."
+     ]
+    },
+    {
+     "es": "el esposo · la esposa",
+     "pr": "엘 에스[뽀]소 · 라 에스[뽀]사",
+     "m": "남편 · 아내",
+     "ex": [
+      "Mi esposa es mexicana.",
+      "미 에스[뽀]사 에스 메히[까]나",
+      "아내는 멕시코 사람."
+     ]
+    },
+    {
+     "es": "alto · bajo",
+     "pr": "[알]또 · [바]호",
+     "m": "키 큰 · 키 작은",
+     "tip": "여자면 alta · baja",
+     "ex": [
+      "Mi hijo es alto.",
+      "미 [이]호 에스 [알]또",
+      "우리 아들은 키가 커요."
+     ]
+    },
+    {
+     "es": "simpático · amable",
+     "pr": "심[빠]띠꼬 · 아[마]블레",
+     "m": "성격 좋은 · 친절한",
+     "ex": [
+      "Ana es muy simpática.",
+      "[아]나 에스 [무]이 심[빠]띠까",
+      "아나는 성격이 좋아."
+     ]
+    },
+    {
+     "es": "cansado · contento",
+     "pr": "깐[사]도 · 꼰[뗀]또",
+     "m": "피곤한 · 기쁜",
+     "tip": "지금 상태라서 estar",
+     "ex": [
+      "Hoy estoy muy cansado.",
+      "[오]이 에스[또]이 [무]이 깐[사]도",
+      "오늘 너무 피곤해."
+     ]
+    },
+    {
+     "es": "los papás",
+     "tag": "MX",
+     "pr": "로스 빠[빠]스",
+     "m": "부모님",
+     "tip": "시험 글엔 los padres",
+     "ex": [
+      "Mis papás viven en Oaxaca.",
+      "미스 빠[빠]스 [비]벤 엔 와[하]까",
+      "부모님은 오악사카에 사셔."
+     ]
+    },
+    {
+     "es": "el niño · la niña",
+     "pr": "엘 [니]뇨 · 라 [니]냐",
+     "m": "남자아이 · 여자아이",
+     "ex": [
+      "Los niños comen aquí.",
+      "로스 [니]뇨스 [꼬]멘 아[끼]",
+      "아이들은 여기서 먹어요."
+     ]
+    },
+    {
+     "es": "la película",
+     "pr": "라 뻴[리]꿀라",
+     "m": "영화",
+     "ex": [
+      "Vemos una película.",
+      "[베]모스 [우]나 뻴[리]꿀라",
+      "영화 한 편 봐요."
+     ]
+    },
+    {
+     "es": "extrañar",
+     "pr": "엑스뜨라[냐]르",
+     "m": "보고 싶어하다, 그리워하다",
+     "tip": "스페인은 echar de menos",
+     "ex": [
+      "Extraño a mi familia.",
+      "엑스뜨[라]뇨 아 미 파[밀]리아",
+      "가족이 보고 싶어."
+     ]
+    }
+   ],
+   "verbs": [
+    {
+     "inf": "gustar",
+     "pr": "구스[따]르",
+     "m": "좋아하다 · 앞 me/te/le/nos/les 만 바뀜",
+     "gustar": true,
+     "pres": [
+      "me gusta|메 [구]스따",
+      "te gusta|떼 [구]스따",
+      "le gusta|레 [구]스따",
+      "nos gusta|노스 [구]스따",
+      "les gusta|레스 [구]스따"
+     ],
+     "past": [
+      "me gustó|메 구스[또]",
+      "te gustó|떼 구스[또]",
+      "le gustó|레 구스[또]",
+      "nos gustó|노스 구스[또]",
+      "les gustó|레스 구스[또]"
+     ]
+    },
+    {
+     "inf": "hacer",
+     "pr": "아[세]르",
+     "m": "하다, 만들다 · 불규칙",
+     "pres": [
+      "!hago|[아]고",
+      "haces|[아]세스",
+      "hace|[아]세",
+      "hacemos|아[세]모스",
+      "hacen|[아]센"
+     ],
+     "past": [
+      "!hice|[이]세",
+      "!hiciste|이[시]스떼",
+      "!hizo|[이]소",
+      "!hicimos|이[시]모스",
+      "!hicieron|이시[에]론"
+     ]
+    },
+    {
+     "inf": "conocer",
+     "pr": "꼬노[세]르",
+     "m": "(사람·곳을) 알다 · yo 만 불규칙",
+     "pres": [
+      "!conozco|꼬[노]스꼬",
+      "conoces|꼬[노]세스",
+      "conoce|꼬[노]세",
+      "conocemos|꼬노[세]모스",
+      "conocen|꼬[노]센"
+     ],
+     "past": [
+      "conocí|꼬노[시]",
+      "conociste|꼬노[시]스떼",
+      "conoció|꼬노시[오]",
+      "conocimos|꼬노[시]모스",
+      "conocieron|꼬노시[에]론"
+     ]
+    },
+    {
+     "inf": "estudiar",
+     "pr": "에스뚜디[아]르",
+     "m": "공부하다 · 규칙 -ar",
+     "pres": [
+      "estudio|에스[뚜]디오",
+      "estudias|에스[뚜]디아스",
+      "estudia|에스[뚜]디아",
+      "estudiamos|에스뚜디[아]모스",
+      "estudian|에스[뚜]디안"
+     ],
+     "past": [
+      "estudié|에스뚜디[에]",
+      "estudiaste|에스뚜디[아]스떼",
+      "estudió|에스뚜디[오]",
+      "estudiamos|에스뚜디[아]모스",
+      "estudiaron|에스뚜디[아]론"
+     ]
+    },
+    {
+     "inf": "ver",
+     "pr": "[베]르",
+     "m": "보다 · 불규칙",
+     "pres": [
+      "!veo|[베]오",
+      "ves|[베]스",
+      "ve|[베]",
+      "vemos|[베]모스",
+      "ven|[벤]"
+     ],
+     "past": [
+      "!vi|[비]",
+      "viste|[비]스떼",
+      "!vio|비[오]",
+      "vimos|[비]모스",
+      "vieron|비[에]론"
+     ]
+    },
+    {
+     "inf": "cocinar",
+     "pr": "꼬시[나]르",
+     "m": "요리하다 · 규칙 -ar",
+     "pres": [
+      "cocino|꼬[시]노",
+      "cocinas|꼬[시]나스",
+      "cocina|꼬[시]나",
+      "cocinamos|꼬시[나]모스",
+      "cocinan|꼬[시]난"
+     ],
+     "past": [
+      "cociné|꼬시[네]",
+      "cocinaste|꼬시[나]스떼",
+      "cocinó|꼬시[노]",
+      "cocinamos|꼬시[나]모스",
+      "cocinaron|꼬시[나]론"
+     ]
+    }
+   ],
+   "vnotes": [
+    "**나이 = tener** — {Tiene cinco años.} 다섯 살이에요 · {¿Cuántos años tienes?} 몇 살이야?",
+    "**사람 ser vs estar** — 성격·생김새 {Es alto.} · 지금 상태 {Está cansado.}",
+    "**gusta / gustan** — 1개 {Me gusta el café.} · 여러 개 {Me gustan los tacos.}",
+    "**ver** — 현재 yo 만 {veo} · 과거 {vi}·{vio} 는 강세 표시(´) 없음"
+   ],
+   "expr": [
+    {
+     "es": "¿Cuántos años tienes?",
+     "tag": "시험",
+     "pr": "꾸[안]또스 [아]뇨스 띠[에]네스",
+     "m": "몇 살이야?",
+     "y": "존댓말 ¿Cuántos años tiene? · 어른에겐 잘 안 물음.",
+     "ex": [
+      "Tengo treinta años.",
+      "[뗑]고 뜨[레]인따 [아]뇨스",
+      "서른 살."
+     ]
+    },
+    {
+     "es": "Me gusta…",
+     "tag": "시험",
+     "pr": "메 [구]스따",
+     "m": "~ 좋아해요 · 싫으면 No me gusta…",
+     "y": "시험 말하기 단골: 취미·음식·사는 도시.",
+     "ex": [
+      "No me gusta.",
+      "노 메 [구]스따",
+      "싫어."
+     ]
+    },
+    {
+     "es": "¿Cómo es…?",
+     "tag": "시험",
+     "pr": "[꼬]모 에스",
+     "m": "~는 어떤 사람이야?",
+     "y": "성격·생김새를 물음. 기분·상태는 ¿Cómo está…?",
+     "ex": [
+      "¿Cómo es?",
+      "[꼬]모 에스",
+      "어떤 사람이야?"
+     ]
+    },
+    {
+     "es": "¡Qué bonito!",
+     "tag": "시험",
+     "pr": "께 보[니]또",
+     "m": "예쁘다! 보기 좋다!",
+     "y": "사람·물건·풍경 다 OK. 여성 명사엔 bonita.",
+     "ex": [
+      "¡Qué bonita familia!",
+      "께 보[니]따 파[밀]리아",
+      "가족 참 보기 좋다!"
+     ]
+    },
+    {
+     "es": "¿Tienes hermanos?",
+     "tag": "시험",
+     "pr": "띠[에]네스 에르[마]노스",
+     "m": "형제 있어?",
+     "y": "대답 Sí, tengo dos. · 없으면 아래처럼.",
+     "ex": [
+      "Soy hijo único.",
+      "[소]이 [이]호 [우]니꼬",
+      "외동이에요."
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "ko": "저는 아내와 아이 둘이 있어요.",
+     "br": "tener 가족 = ~가 있다 · 내 상황에 맞게 바꿔 말하기",
+     "es": "Tengo esposa y dos hijos.",
+     "tag": "시험",
+     "pr": "[뗑]고 에스[뽀]사 이 [도]스 [이]호스"
+    },
+    {
+     "ko": "우리 딸은 열 살이고 키가 아주 커요.",
+     "br": "나이 tener + 생김새 ser · 여자라서 alta",
+     "es": "Mi hija tiene diez años y es muy alta.",
+     "tag": "시험",
+     "pr": "미 [이]하 띠[에]네 디[에]스 [아]뇨스 이 에스 [무]이 [알]따"
+    },
+    {
+     "ko": "오늘 우리 직원들이 피곤해요.",
+     "br": "지금 상태 estar · 여러 명이라 cansados",
+     "es": "Hoy mis empleados están cansados.",
+     "tag": "시험",
+     "pr": "[오]이 미스 엠쁠레[아]도스 에스[딴] 깐[사]도스"
+    },
+    {
+     "ko": "우리 가족은 멕시코 음식을 좋아해요.",
+     "br": "가족은 한 덩어리(3인칭 단수) → le gusta · 사람 앞에 a",
+     "es": "A mi familia le gusta la comida mexicana.",
+     "tag": "시험",
+     "pr": "아 미 파[밀]리아 레 [구]스따 라 꼬[미]다 메히[까]나"
+    },
+    {
+     "ko": "주말에는 집에서 영화를 봐요.",
+     "br": "veo 나는 본다 · 매주면 los fines de semana",
+     "es": "Los fines de semana veo películas en casa.",
+     "tag": "시험",
+     "pr": "로스 [피]네스 데 세[마]나 [베]오 뻴[리]꿀라스 엔 [까]사"
+    },
+    {
+     "ko": "어제 가족을 위해 요리했어요.",
+     "br": "cociné 내가 요리했다 · para ~를 위해",
+     "es": "Ayer cociné para mi familia.",
+     "tag": "시험",
+     "pr": "아[예]르 꼬시[네] [빠]라 미 파[밀]리아"
+    }
+   ],
+   "listen": "mamá · hermano · ¿Cómo es? · me gusta · ¿Tienes hermanos?"
+  },
+  {
+   "code": "MX-D07",
+   "day": "07",
+   "type": "review",
+   "title": "1주 복습 + DELE 맛보기",
+   "recall": [
+    [
+     "좋은 아침, 잘 지내?",
+     "D01"
+    ],
+    [
+     "반가워요, 제 이름은 ___(이)에요.",
+     "D01"
+    ],
+    [
+     "네? 뭐라고요? (공손히)",
+     "D01"
+    ],
+    [
+     "회의가 몇 시예요?",
+     "D01"
+    ],
+    [
+     "저는 9시에 사무실에 와요.",
+     "D01"
+    ],
+    [
+     "어디 출신이야?",
+     "D02"
+    ],
+    [
+     "무슨 일 해?",
+     "D02"
+    ],
+    [
+     "저는 한국 사람이고, 멕시코시티에 살아요.",
+     "D02"
+    ],
+    [
+     "스페인어 조금 해요.",
+     "D02"
+    ],
+    [
+     "못 알아들었어요.",
+     "D02"
+    ],
+    [
+     "저는 매일 스페인어를 배워요.",
+     "D02"
+    ],
+    [
+     "지금 몇 시예요?",
+     "D03"
+    ],
+    [
+     "월요일에는 닫아요.",
+     "D03"
+    ],
+    [
+     "지금 3시 15분이에요.",
+     "D03"
+    ],
+    [
+     "2시로 테이블 예약할 수 있어요?",
+     "D03"
+    ],
+    [
+     "저는 밤 11시에 가게에서 나와요.",
+     "D03"
+    ],
+    [
+     "토요일에 다시 올게요.",
+     "D03"
+    ],
+    [
+     "알 파스토르 타코 세 개 주세요.",
+     "D04"
+    ],
+    [
+     "계산서 주세요.",
+     "D04"
+    ],
+    [
+     "뭐 추천해 주시겠어요?",
+     "D04"
+    ],
+    [
+     "포장이요.",
+     "D04"
+    ],
+    [
+     "저는 맥주 안 마셔요.",
+     "D04"
+    ],
+    [
+     "이거 얼마예요?",
+     "D05"
+    ],
+    [
+     "현금으로 낼게요.",
+     "D05"
+    ],
+    [
+     "양파 2킬로 필요해요.",
+     "D05"
+    ],
+    [
+     "좋고 싼 고추를 찾고 있어요.",
+     "D05"
+    ],
+    [
+     "몇 살이야?",
+     "D06"
+    ],
+    [
+     "우리 가족은 멕시코 음식을 좋아해요.",
+     "D06"
+    ],
+    [
+     "형제 있어?",
+     "D06"
+    ],
+    [
+     "주말에는 집에서 영화를 봐요.",
+     "D06"
+    ]
+   ],
+   "drill": [
+    [
+     "나",
+     "과거",
+     "ir",
+     "fui"
+    ],
+    [
+     "너",
+     "현재",
+     "tener",
+     "tienes"
+    ],
+    [
+     "우리",
+     "현재",
+     "poder",
+     "podemos"
+    ],
+    [
+     "그",
+     "과거",
+     "pedir",
+     "pidió"
+    ],
+    [
+     "나",
+     "과거",
+     "pagar",
+     "pagué"
+    ],
+    [
+     "그들",
+     "과거",
+     "hacer",
+     "hicieron"
+    ],
+    [
+     "나",
+     "현재",
+     "salir",
+     "salgo"
+    ],
+    [
+     "너",
+     "현재",
+     "volver",
+     "vuelves"
+    ],
+    [
+     "그들",
+     "과거",
+     "traer",
+     "trajeron"
+    ]
+   ],
+   "dele": {
+    "title": "PRUEBA 1 · Comprensión de lectura · Tarea 1",
+    "ko": "DELE B1 독해 과제 1 형식 그대로 · 문장은 A1~A2 쉬운 버전",
+    "instr": "Usted va a leer seis textos en los que unas personas dicen lo que necesitan y nueve anuncios. Relacione a las personas (1-6) con los anuncios (A-I). HAY TRES ANUNCIOS QUE NO DEBE SELECCIONAR.",
+    "people": [
+     [
+      "MARTA",
+      "Quiero comer comida coreana el lunes por la noche."
+     ],
+     [
+      "JORGE",
+      "Quiero tomar un café, pero no tengo efectivo. Necesito pagar con tarjeta."
+     ],
+     [
+      "ANA",
+      "Busco trabajo de mesera los fines de semana."
+     ],
+     [
+      "LUIS",
+      "Mi hijo tiene diez años y quiere aprender a cocinar."
+     ],
+     [
+      "SOFÍA",
+      "Necesito comprar verduras baratas temprano, a las siete."
+     ],
+     [
+      "PEDRO",
+      "Quiero aprender coreano. Puedo estudiar los martes y jueves."
+     ]
+    ],
+    "ads": [
+     [
+      "A",
+      "Restaurante Seúl",
+      "Comida coreana. De martes a domingo, de 1 a 10 de la noche. Lunes cerrado."
+     ],
+     [
+      "B",
+      "Taquería El Güero",
+      "Abierto todos los días hasta las 12 de la noche. Solo efectivo."
+     ],
+     [
+      "C",
+      "Mercado Juárez",
+      "Frutas y verduras a buen precio. Todos los días desde las 6 de la mañana."
+     ],
+     [
+      "D",
+      "Restaurante Kimchi",
+      "Comida coreana. De lunes a sábado, de 12 del día a 11 de la noche."
+     ],
+     [
+      "E",
+      "Cafetería Luna",
+      "Café y pan desde $30. Aceptamos todas las tarjetas."
+     ],
+     [
+      "F",
+      "Se busca mesero o mesera",
+      "Sábados y domingos. No se necesita experiencia. Tel. 55 1234 5678."
+     ],
+     [
+      "G",
+      "Clases de cocina para niños",
+      "De 8 a 12 años. Sábados por la mañana."
+     ],
+     [
+      "H",
+      "Clases de coreano",
+      "Para principiantes. Martes y jueves, a las 7 de la noche."
+     ],
+     [
+      "I",
+      "Clases de inglés en línea",
+      "Lunes, miércoles y viernes, a las 8 de la noche."
+     ]
+    ],
+    "key": [
+     "1-D",
+     "2-E",
+     "3-F",
+     "4-G",
+     "5-C",
+     "6-H"
+    ],
+    "unused": "A · B · I 는 안 씀"
+   },
+   "watch": "¿Mande? · ahorita · güey · jefe · ¿A qué hora…? · ¿Cuánto…? · me gusta · nos vemos · ¡Provecho! — 들릴 때마다 ✓",
+   "listen": "1주차 전체",
+   "writing": {
+    "title": "PRUEBA 3 · Expresión e interacción escritas · Tarea 1",
+    "ko": "DELE B1 쓰기 과제 1 형식 그대로 · 분량만 40~60단어로 줄임",
+    "instr": "Usted ha recibido este correo electrónico de su amigo Carlos. Escríbale un correo para responderle. En él debe:",
+    "mail": {
+     "from": "Carlos",
+     "subject": "¡El sábado!",
+     "text": "¡Hola! ¿Qué tal tu restaurante? El sábado quiero ir a comer con mi familia. ¿A qué hora abren? No conozco la comida coreana. ¿Qué me recomiendas? Un abrazo, Carlos"
+    },
+    "points": [
+     [
+      "saludar",
+      "인사하기"
+     ],
+     [
+      "decir a qué hora abre su restaurante el sábado",
+      "토요일 여는 시간"
+     ],
+     [
+      "recomendarle un plato",
+      "요리 하나 추천"
+     ],
+     [
+      "preguntarle cuántas personas van a ir",
+      "몇 명이 오는지 묻기"
+     ],
+     [
+      "despedirse",
+      "끝인사"
+     ]
+    ],
+    "words": "Número de palabras: entre 40 y 60. (En el examen real: entre 100 y 120.)",
+    "model": [
+     "¡Hola, Carlos!",
+     "Mi restaurante va muy bien. Gracias por tu correo. El sábado abrimos a la una y cerramos a las diez de la noche. Te recomiendo el bulgogi: es carne con una salsa dulce y no pica. ¿Cuántas personas van a venir? Puedo reservar una mesa para ustedes.",
+     "Un abrazo,",
+     "___"
+    ],
+    "model_ko": "모범 답안 (51단어) · 끝인사 Un abrazo / Saludos"
+   }
+  }
+ ]
+}
