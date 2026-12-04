@@ -6,7 +6,7 @@
    sent, so the model cannot drift no matter how long it runs.
    ============================================================ */
 
-const APP_VERSION = "2026-11-29.1";
+const APP_VERSION = "2026-12-05.1";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
@@ -535,6 +535,73 @@ function apiError(status, msg, model){
   return new Error((why ? why + "\n\n" : "") + "API " + status + " (" + model + ")\n" + msg);
 }
 
+/* A dropped connection (fetch throws before any reply: "Failed to fetch") is
+   tried again — 1.5 s later, then 3 s later. Only that: an HTTP error, a
+   timeout or a stop (the signal aborted) and anything after the reply has
+   started are never repeated, so nothing is billed or printed twice. While
+   the phone says it is offline, each retry first waits up to 5 s for it to
+   come back. The error that finally escapes carries `network = true`. */
+const NET_RETRY_DELAYS_MS = [1500, 3000];
+const NET_ONLINE_WAIT_MS = 5000;
+/* A blocking Gemini call gets its headers only once the whole answer is
+   written, so a drop late in that wait may come after the answer was already
+   billed. Only a failure this quick (or one while offline) is tried again. */
+const NET_RETRY_FAST_MS = 5000;
+function netSleep(ms, signal){
+  return new Promise((resolve) => {
+    if (signal && signal.aborted) return resolve();
+    const done = () => { clearTimeout(t); if (signal) signal.removeEventListener("abort", done); resolve(); };
+    const t = setTimeout(done, ms);
+    if (signal) signal.addEventListener("abort", done);
+  });
+}
+function waitOnline(ms, signal){
+  if (typeof navigator === "undefined" || navigator.onLine !== false ||
+      typeof window === "undefined" || !window.addEventListener) return Promise.resolve();
+  if (signal && signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(t); window.removeEventListener("online", done);
+      if (signal) signal.removeEventListener("abort", done);
+      resolve();
+    };
+    const t = setTimeout(done, ms);
+    window.addEventListener("online", done);
+    if (signal) signal.addEventListener("abort", done);
+  });
+}
+function isAbortErr(e, signal){
+  return !!((signal && signal.aborted) || (e && e.name === "AbortError"));
+}
+async function fetchRetry(url, init, onRetry){
+  const signal = init && init.signal;
+  const max = NET_RETRY_DELAYS_MS.length;
+  for (let i = 0; ; i++){
+    const t0 = Date.now();
+    try {
+      const res = await fetch(url, init);
+      /* a custom note (lesson screen) is cleared once a retry got through */
+      if (i > 0 && onRetry){ try { onRetry(""); } catch (e2) {} }
+      return res;
+    } catch (e) {
+      const slow = Date.now() - t0 > NET_RETRY_FAST_MS &&
+                   !(typeof navigator !== "undefined" && navigator.onLine === false);
+      /* a request the browser refuses to send (a key with a stray character
+         in a header) is not a dropped connection */
+      if (/Failed to execute|Invalid value|header/i.test(String((e && e.message) || ""))) throw e;
+      if (isAbortErr(e, signal) || i >= max || slow){
+        if (e && typeof e === "object" && !isAbortErr(e, signal)) e.network = true;
+        throw e;
+      }
+      const note = "연결이 끊겨 다시 시도 중… (" + (i + 1) + "/" + max + ")";
+      try { (onRetry || setStatus)(note); } catch (e2) {}
+      await netSleep(NET_RETRY_DELAYS_MS[i], signal);
+      await waitOnline(NET_ONLINE_WAIT_MS, signal);
+      if (signal && signal.aborted) throw e;
+    }
+  }
+}
+
 /* Pull one JSON object out of each SSE "data:" line. */
 function feedSse(buffer, onEvent){
   const parts = buffer.split("\n");
@@ -560,7 +627,7 @@ function deltaText(ev){
 }
 
 async function callStreaming(src, model, onPartial){
-  const res = await fetch(API_URL, {
+  const res = await fetchRetry(API_URL, {
     method: "POST",
     headers: { "x-goog-api-key": settings.apiKey, "Content-Type": "application/json" },
     body: JSON.stringify(buildBody(src, model, true))
@@ -599,7 +666,7 @@ async function callStreaming(src, model, onPartial){
 }
 
 async function callBlocking(src, model){
-  const res = await fetch(API_URL, {
+  const res = await fetchRetry(API_URL, {
     method: "POST",
     headers: { "x-goog-api-key": settings.apiKey, "Content-Type": "application/json" },
     body: JSON.stringify(buildBody(src, model, false))
@@ -623,6 +690,8 @@ async function interpretGemini(src, onPartial){
     } catch (e) {
       // a real API error (bad key, quota, bad model) must surface, not silently retry
       if (/API \d{3}/.test(e.message)) throw e;
+      // the connection itself failed and fetchRetry already tried again
+      if (e && e.network) throw e;
     }
   }
   const r = await callBlocking(src, model);
@@ -652,8 +721,12 @@ function bothFailed(errs, order){
   if (errs.length === 1) return errs[0];
   const name = (w) => (w === "claude" ? "Claude" : "Gemini");
   const msg = (e) => String((e && e.message) || e);
-  return new Error("두 AI 모두 실패했습니다.\n\n" +
-    errs.map((e, i) => "① ② ③".split(" ")[i] + " " + name(order[i]) + ": " + msg(e)).join("\n\n"));
+  const allNet = errs.every((e) => e && e.network);
+  const out = new Error("두 AI 모두 실패했습니다.\n\n" +
+    errs.map((e, i) => "① ② ③".split(" ")[i] + " " + name(order[i]) + ": " + msg(e)).join("\n\n") +
+    (allNet ? "\n\n인터넷 연결이 끊겼습니다 — 와이파이를 끄고 데이터로 해 보세요." : ""));
+  if (allNet) out.network = true;
+  return out;
 }
 
 /* Text (typed, or speech the browser already wrote down) goes to whichever AI
@@ -1578,9 +1651,11 @@ const SUMMARY_PROMPT = [
    second copy of this function; `audioMs` then lets the audio tokens be
    estimated the same way the interpreter estimates them. Existing callers pass
    neither and behave exactly as before. */
-async function callPlain(systemInstr, input, genConfig, audioMs){
-  const res = await fetch(API_URL, {
+async function callPlain(systemInstr, input, genConfig, audioMs, net){
+  net = net || {};
+  const res = await fetchRetry(API_URL, {
     method: "POST",
+    signal: net.signal,
     headers: { "x-goog-api-key": settings.apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: settings.model,
@@ -1588,7 +1663,7 @@ async function callPlain(systemInstr, input, genConfig, audioMs){
       input: input,
       generation_config: genConfig || { temperature: 0.3, thinking_level: "low" }
     })
-  });
+  }, net.onRetry);
   const raw = await res.text();
   let json = null; try { json = JSON.parse(raw); } catch (e) {}
   if (!res.ok){
@@ -1668,7 +1743,7 @@ async function callClaude(system, text, opts){
   try {
     let res;
     try {
-      res = await fetch(CLAUDE_URL, {
+      res = await fetchRetry(CLAUDE_URL, {
         method: "POST",
         signal: ctl ? ctl.signal : undefined,
         headers: {
@@ -1685,9 +1760,12 @@ async function callClaude(system, text, opts){
           output_config: { effort: opts.effort || "medium" },
           messages: [{ role: "user", content: String(text) }]
         })
-      });
+      }, opts.onRetry);
     } catch (e) {
-      throw claudeError(ctl && ctl.signal.aborted ? "Claude 응답 시간 초과" : "Claude 연결 실패", 0);
+      const timedOut = !!(ctl && ctl.signal.aborted);
+      const ce = claudeError(timedOut ? "Claude 응답 시간 초과" : "Claude 연결 실패", 0);
+      if (!timedOut && e && e.network) ce.network = true;
+      throw ce;
     }
     if (!res.ok){
       const raw = await res.text().catch(() => "");

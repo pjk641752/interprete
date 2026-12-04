@@ -508,8 +508,13 @@ async function lessonWriteScript(prompt, body, normalise){
          `busy` flag: without a cap, one stalled request would leave the
          microphone and the typing box disabled until a reload. A Claude turn
          carries its own deadline and leaves Gemini its full one after it. */
+      /* the abort stops a connection retry still waiting inside callPlain once
+         the race has given up, so it is not sent (and billed) next to attempt 2 */
+      const scriptCtl = typeof AbortController === "function" ? new AbortController() : null;
+      const scriptRetry = (note) => { try { lessonBusySub(note || "대본을 쓰는 중…"); } catch (e) {} };
       const reply = await Promise.race([
-        viaClaude(sys, body, () => callPlain(sys, body, cfg), {
+        viaClaude(sys, body, () => callPlain(sys, body, cfg, 0,
+                                             { signal: scriptCtl ? scriptCtl.signal : undefined, onRetry: scriptRetry }), {
           route: route,
           maxTokens: CLAUDE_SCRIPT_MAX_TOKENS,
           effort: "medium",
@@ -518,17 +523,20 @@ async function lessonWriteScript(prompt, body, normalise){
             const j = lessonExtractJson(t);
             if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("대본 형식이 올바르지 않습니다.");
           },
-          onFallback: (note) => { try { lessonBusySub(note + " 대본을 쓰는 중…"); } catch (e) {} }
+          onFallback: (note) => { try { lessonBusySub(note + " 대본을 쓰는 중…"); } catch (e) {} },
+          onRetry: scriptRetry
         }),
-        new Promise((_, rej) => setTimeout(
-          () => rej(new Error("대본 요청이 " + (limitMs / 1000) + "초 안에 끝나지 않았습니다.")),
-          limitMs))
+        new Promise((_, rej) => setTimeout(() => {
+          rej(new Error("대본 요청이 " + (limitMs / 1000) + "초 안에 끝나지 않았습니다."));
+          if (scriptCtl){ try { scriptCtl.abort(); } catch (e) {} }
+        }, limitMs))
       ]);
       replies.push(String(reply || ""));
       return normalise(lessonExtractJson(reply));
     } catch (e) {
       if (/API \d{3}/.test((e && e.message) || "")) throw e;   // key, quota, model: do not retry
       if (e && e.claude) throw e;   // Claude failed with no Gemini key to hand it to: a second wait would fail the same way
+      if (e && e.network) throw e;  // the connection dropped and was already retried (fetchRetry)
       lastErr = e;
     }
   }
@@ -4559,7 +4567,12 @@ async function askAsk(pending){
 
     /* read now: askPending can be cleared while the answer is on its way */
     const audioMs = askPending.audio ? askPending.audio.ms : 0;
-    const gemini = () => callPlain(ASK_PROMPT, input, { temperature: 0.35, thinking_level: "low" }, audioMs);
+    /* the race below gives up at limitMs: the abort stops a connection retry
+       still waiting inside callPlain, so it is not sent (and billed) after that */
+    const askCtl = typeof AbortController === "function" ? new AbortController() : null;
+    const askRetry = (note) => { try { lessonNotice(note); } catch (e) {} };
+    const gemini = () => callPlain(ASK_PROMPT, input, { temperature: 0.35, thinking_level: "low" }, audioMs,
+                                   { signal: askCtl ? askCtl.signal : undefined, onRetry: askRetry });
     /* a typed question goes to Claude when there is a Claude key; a spoken one
        always to Gemini, which is the one that can hear */
     const claudeTurn = !askPending.audio && !!settings.claudeKey;
@@ -4574,12 +4587,14 @@ async function askAsk(pending){
               const j = lessonExtractJson(t);
               if (!j || typeof j !== "object" || !Array.isArray(j.parts)) throw new Error("답 형식이 올바르지 않습니다.");
             },
-            onFallback: (note) => { try { lessonNotice(note); } catch (e) {} }
+            onFallback: (note) => { try { lessonNotice(note); } catch (e) {} },
+            onRetry: askRetry
           })
         : gemini(),
-      new Promise((_, rej) => setTimeout(
-        () => rej(new Error("답이 " + (limitMs / 1000) + "초 안에 오지 않았습니다.")),
-        limitMs))
+      new Promise((_, rej) => setTimeout(() => {
+        rej(new Error("답이 " + (limitMs / 1000) + "초 안에 오지 않았습니다."));
+        if (askCtl){ try { askCtl.abort(); } catch (e) {} }
+      }, limitMs))
     ]);
 
     /* the answer arrived, but the screen may have moved on while it was coming */
