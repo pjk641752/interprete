@@ -6,7 +6,7 @@
    sent, so the model cannot drift no matter how long it runs.
    ============================================================ */
 
-const APP_VERSION = "2026-12-05.1";
+const APP_VERSION = "2026-12-12.1";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
@@ -56,7 +56,10 @@ const DEFAULTS = {
      missing. aiOrder "gemini" turns the order round when both keys are set. */
   claudeKey: "",
   claudeModel: "claude-sonnet-5-5",
-  aiOrder: "claude"
+  aiOrder: "claude",
+  /* the pitch at the end of what was said goes with it, so a question that
+     only the voice marks (밥 먹었어↗) is not translated as a statement */
+  pitchHint: true
 };
 
 const SILENCE_RMS = 0.012;
@@ -81,7 +84,7 @@ const el = {};
   "autoSpeak","autoStop","silence","stream","freeLimit","fx",
   "verNow","checkUpdate","verMsg",
   "claudeKey","claudeModel","claudeCheck","claudeTest","claudeMsg","aiOrder",
-  "aiBadge","micPair","micKo","micEs","sttLive",
+  "aiBadge","micPair","micKo","micEs","sttLive","pitchHint","pitchNote",
   "keySend","keyRecvIn","keyRecv","keyMsg",
   "usage","closeUsage","exportBtn","resetUsage",
   "uMonthCost","uMonthPeso","uDayReq","uDayLeft","uDayIn","uDayOut","uDayCost",
@@ -380,6 +383,27 @@ function systemInstruction(kind){
     "when the rest of the recording makes it unmistakable. When it is not, translate the fragment",
     "as a fragment rather than guessing.",
     "",
+    "QUESTION OR STATEMENT",
+    "Spoken questions often have no question word: only the voice marks them. Decide for every",
+    "sentence whether it was asked or said, and show it.",
+    "- When the words alone make it a question, it is one. Korean: endings such as -니, -냐, -까,",
+    "  -나요, -습니까, -는지, or a question word (뭐, 어디, 언제, 누구, 왜, 어떻게, 몇, 얼마) with a",
+    "  question ending. Spanish: a question word (qué, dónde, cuándo, quién, por qué, cómo, cuánto)",
+    "  or a clear asking frame.",
+    "- When the same words could be either (Korean 밥 먹었어, 거기 있어, 다 했어; Spanish ya comiste,",
+    "  está ahí), the pitch at the END decides: rising = a question, falling = a statement or an order.",
+    "- In Korean, 뭐, 어디, 누구, 언제 can also mean something, somewhere, someone, sometime. With a",
+    "  rising end, 뭐 먹었어 is 뭐 좀 먹었어? (a yes/no question: did you eat anything?). With a",
+    "  falling end it is 뭘 먹었어? (what did you eat?) — still a question, asking for the thing.",
+    kind === "audio"
+      ? "- You hear the recording: go by the intonation you hear. A line measured on the device may come with it; use it only as a second opinion when you cannot hear the ending clearly."
+      : "- A line measured on the device may follow the transcript: the pitch at the end of each spoken part, in order. A part ends at a pause and may hold more than one sentence, so match the last parts to the last sentences. rising = question, falling = statement; level or unknown decides nothing.",
+    "- With no pitch information and words that could be either, decide from the conversation.",
+    "- Once decided, mark it plainly: a Spanish question opens with ¿ and closes with ?, a Korean",
+    "  question ends with ?. Put the same question marks in <<<SRC>>>.",
+    "- This decides only what KIND of sentence it was (TONE: a question stays a question). Never",
+    "  make a statement into a question, or a question into a statement, against this evidence.",
+    "",
     "OUTPUT",
     "Translate meaning, not words. Use how a native actually speaks in casual conversation.",
     "Register and tone follow the TONE rules above. Keep names, numbers, prices and times exact.",
@@ -448,18 +472,21 @@ function interpText(src){
   if (src.kind === "speech"){
     return "Interpret this speech. It is an automatic transcript of what was said out loud in " +
       (src.lang === "es" ? "Spanish" : "Korean") +
-      ". Reply only in the required format.\n\n---\n" + src.text + "\n---";
+      ". Reply only in the required format.\n\n---\n" + src.text + "\n---" +
+      (src.pitch ? "\n\n" + src.pitch : "");
   }
   return "Interpret this text. Reply only in the required format.\n\n---\n" + src.text + "\n---";
 }
 
 /* src is {kind:"audio", data, mime}, {kind:"text", text} or
-   {kind:"speech", text, lang} */
+   {kind:"speech", text, lang}; spoken ones may carry `pitch`, the one-line
+   hint from pitchHintText */
 function buildBody(src, model, stream){
   const input = (src.kind !== "audio")
     ? [{ type: "text", text: interpText(src) }]
     : [
-        { type: "text", text: "Interpret this audio. Reply only in the required format." },
+        { type: "text", text: "Interpret this audio. Reply only in the required format." +
+                              (src.pitch ? "\n\n" + src.pitch : "") },
         { type: "audio", data: src.data, mime_type: src.mime }
       ];
   return {
@@ -786,8 +813,174 @@ function blobToBase64(blob){
   });
 }
 
+/* ---------------- pitch at the end of what was said ----------------
+
+   Korean 밥 먹었어 / 거기 있어 and Spanish ya comiste are a question or a
+   statement by the voice alone: the end goes up or it does not. A transcript
+   keeps none of that, so the device measures it while the person speaks and a
+   one-line hint goes with the request. The pitch (F0) of each frame is found
+   with YIN (de Cheveigné & Kawahara 2002) on the analyser's time-domain data;
+   no library. Only the shape at the end of each part is reported — the AI
+   still decides, the hint is evidence. */
+// PITCH-CORE-BEGIN
+const PITCH_MIN_HZ = 70;
+const PITCH_MAX_HZ = 400;
+const PITCH_FRAME_MS = 35;
+const PITCH_FFT = 2048;              // ~43 ms at 48 kHz: two periods of 70 Hz and more
+const PITCH_VOICED_RMS = 0.01;       // quieter than this is not a voice
+const PITCH_YIN_THRESHOLD = 0.15;    // first dip under this is the period
+const PITCH_YIN_ACCEPT = 0.3;        // else the deepest dip, if at least this periodic
+const PITCH_GAP_MS = 300;            // a pause this long ends a spoken part
+const PITCH_FIT_MS = 400;            // the end of a part: a line through its last 400 ms
+const PITCH_FIT_MIN = 6;             // voiced frames needed for that line
+const PITCH_MIN_PART = 4;            // fewer voiced frames than this is a blip, not a part
+const PITCH_MIN_TOTAL = 8;           // fewer than this in all: no hint at all
+const PITCH_RISE_ST = 2;             // semitones up at the end: rising
+const PITCH_FALL_ST = -1.5;          // semitones down at the end: falling
+const PITCH_MAX_PARTS = 8;           // only the last parts are reported
+
+/* F0 in Hz of one frame, or 0 when it is not voiced */
+function pitchDetect(buf, sampleRate){
+  let x = buf, sr = sampleRate;
+  /* halve 44.1/48 kHz: a quarter of the work, and pairs averaged are a low-pass */
+  if (sr > 30000){
+    const n = buf.length >> 1;
+    x = new Float32Array(n);
+    for (let i = 0; i < n; i++) x[i] = (buf[2 * i] + buf[2 * i + 1]) * 0.5;
+    sr = sr / 2;
+  }
+  const N = x.length;
+  let mean = 0;
+  for (let i = 0; i < N; i++) mean += x[i];
+  mean /= N;
+  let e = 0;
+  for (let i = 0; i < N; i++){ const v = x[i] - mean; e += v * v; }
+  if (Math.sqrt(e / N) < PITCH_VOICED_RMS) return 0;
+
+  const minTau = Math.max(2, Math.floor(sr / PITCH_MAX_HZ));
+  const maxTau = Math.ceil(sr / PITCH_MIN_HZ);
+  const W = N - maxTau;
+  if (W < maxTau) return 0;
+  const d = new Float32Array(maxTau + 2);
+  for (let tau = 1; tau <= maxTau + 1; tau++){
+    let sum = 0;
+    for (let i = 0; i < W; i++){ const v = x[i] - x[i + tau]; sum += v * v; }
+    d[tau] = sum;
+  }
+  /* cumulative mean normalised difference */
+  const c = new Float32Array(maxTau + 2);
+  c[0] = 1;
+  let run = 0;
+  for (let tau = 1; tau <= maxTau + 1; tau++){
+    run += d[tau];
+    c[tau] = run > 0 ? d[tau] * tau / run : 1;
+  }
+  let tau = -1;
+  for (let t = minTau; t <= maxTau; t++){
+    if (c[t] < PITCH_YIN_THRESHOLD){
+      while (t + 1 <= maxTau && c[t + 1] < c[t]) t++;
+      tau = t;
+      break;
+    }
+  }
+  if (tau < 0){
+    let best = minTau;
+    for (let t = minTau + 1; t <= maxTau; t++) if (c[t] < c[best]) best = t;
+    if (c[best] > PITCH_YIN_ACCEPT) return 0;
+    tau = best;
+  }
+  /* parabola through the dip for a fraction of a sample */
+  let t0 = tau;
+  const a = c[tau - 1], b = c[tau], cc = c[tau + 1];
+  const den = a - 2 * b + cc;
+  if (den > 0) t0 = tau + 0.5 * (a - cc) / den;
+  const f = sr / t0;
+  return (f >= PITCH_MIN_HZ && f <= PITCH_MAX_HZ) ? f : 0;
+}
+
+/* voiced frames [{t (ms), f (Hz)}] in time order -> spoken parts */
+function pitchParts(points){
+  const parts = [];
+  let cur = [];
+  for (const p of points){
+    if (cur.length && p.t - cur[cur.length - 1].t > PITCH_GAP_MS){ parts.push(cur); cur = []; }
+    cur.push(p);
+  }
+  if (cur.length) parts.push(cur);
+  return parts.filter((p) => p.length >= PITCH_MIN_PART);
+}
+
+/* the end of one part: {kind: "rising"|"falling"|"level"|"unknown", st}.
+   A least-squares line through the last PITCH_FIT_MS of voiced F0 in
+   semitones; its slope times the time it covers is the movement. Comparing
+   the median of the last 200 ms with the 400 ms before (the first version)
+   caught only about 55% of a rise made in the last syllable, because the
+   last window straddles the glide: +2.5 st came out +1.4 and read «level».
+   On the synthetic set the line gets 24/24 against 19/24, and a flat voice
+   with ±1 st vibrato stays within ±0.5 st (scratchpad pitch/compare.js). */
+function pitchEnding(part){
+  const end = part[part.length - 1].t;
+  const pts = part.filter((p) => p.t > end - PITCH_FIT_MS);
+  if (pts.length < PITCH_FIT_MIN) return { kind: "unknown", st: 0 };
+  const n = pts.length, t0 = pts[0].t;
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (const p of pts){
+    const x = p.t - t0, y = 12 * Math.log2(p.f);
+    sx += x; sy += y; sxx += x * x; sxy += x * y;
+  }
+  const den = n * sxx - sx * sx;
+  if (!(den > 0)) return { kind: "unknown", st: 0 };
+  const st = (n * sxy - sx * sy) / den * (pts[n - 1].t - t0);
+  const kind = st >= PITCH_RISE_ST ? "rising" : st <= PITCH_FALL_ST ? "falling" : "level";
+  return { kind: kind, st: st };
+}
+
+/* the one-line hint for the AI, or "" when too little voice was measured */
+function pitchHintText(points){
+  if (!points || points.length < PITCH_MIN_TOTAL) return "";
+  const ends = pitchParts(points).slice(-PITCH_MAX_PARTS).map(pitchEnding);
+  if (!ends.some((e) => e.kind !== "unknown")) return "";
+  return "PITCH AT THE END OF EACH SPOKEN PART (measured on the device): " + ends.map((e, i) =>
+    (i + 1) + ") " + e.kind + (e.kind === "unknown" ? "" : " (" + (e.st >= 0 ? "+" : "") + e.st.toFixed(1) + " st)")
+  ).join(" ");
+}
+// PITCH-CORE-END
+
+/* Runs pitchDetect every PITCH_FRAME_MS on its own analyser hung off `node`.
+   An AudioContext that never got going hands back silence: no points, no hint. */
+function pitchTracker(ctx, node){
+  const an = ctx.createAnalyser();
+  an.fftSize = PITCH_FFT;
+  node.connect(an);
+  const buf = new Float32Array(an.fftSize);
+  const tr = { points: [], an: an, timer: null };
+  tr.timer = setInterval(() => {
+    an.getFloatTimeDomainData(buf);
+    const f = pitchDetect(buf, ctx.sampleRate);
+    if (f > 0 && tr.points.length < 4000) tr.points.push({ t: Date.now(), f: f });
+  }, PITCH_FRAME_MS);
+  return tr;
+}
+function pitchTrackerStop(tr){
+  if (!tr) return;
+  if (tr.timer){ clearInterval(tr.timer); tr.timer = null; }
+  try { tr.an.disconnect(); } catch (e) {}
+}
+
+/* Measuring on the speech-recognition path opens the microphone a second
+   time, beside the recogniser. Some phones do not allow that and recognition
+   breaks; when it looks that way the measuring is switched off on this device
+   (remembered here) and recognition works exactly as before. The setting
+   turns it back on. */
+const PITCH_OFF_KEY = "interp.pitchAutoOff";
+function pitchAutoOff(){ return jget(PITCH_OFF_KEY, null); }
+function pitchDisableHere(why){ jset(PITCH_OFF_KEY, { why: why, at: new Date().toISOString() }); }
+function pitchSttOn(){ return settings.pitchHint !== false && !pitchAutoOff(); }
+
 let stream = null, recorder = null, chunks = [];
 let audioCtx = null, analyser = null, levelTimer = null;
+/* the pitch tracker of the recording in progress (Gemini path) */
+let recPitch = null;
 let recording = false, busy = false;
 let startedAt = 0, sawSpeech = false, silentSince = 0, hardStop = null, durationMs = 0;
 let voicedMs = 0, pauses = 0, lastTick = 0, wasVoiced = false;
@@ -824,7 +1017,13 @@ function startLevelMeter(src){
     if (audioCtx.state === "suspended") audioCtx.resume();
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 1024;
-    audioCtx.createMediaStreamSource(src).connect(analyser);
+    const node = audioCtx.createMediaStreamSource(src);
+    node.connect(analyser);
+    /* the pitch is measured off the same microphone node, with its own
+       analyser: the meter's 1024 samples are too short for a low voice */
+    if (settings.pitchHint !== false && recSession && recSession.target === "interpret"){
+      try { recPitch = pitchTracker(audioCtx, node); } catch (e) { recPitch = null; }
+    }
     const buf = new Float32Array(analyser.fftSize);
 
     levelTimer = setInterval(() => {
@@ -870,6 +1069,8 @@ function startLevelMeter(src){
 
 function stopLevelMeter(){
   if (levelTimer){ clearInterval(levelTimer); levelTimer = null; }
+  pitchTrackerStop(recPitch);
+  recPitch = null;
   analyser = null;
   el.lvl.style.width = "0%";
   closeAudioCtx();
@@ -958,6 +1159,9 @@ function releaseStream(){
    its handlers, so nothing of it outlives the utterance. That is the same rule
    as the recording path's (tracks stopped, AudioContext closed) for the same
    reason: an open capture keeps a car's Bluetooth on the hands-free profile.
+   The one exception is the pitch measurement (sttPitchOpen): while it is on,
+   a second capture and an AudioContext are opened beside the recogniser, and
+   sttFinish closes both by that same rule (tracks stopped, context closed).
 
    Pauses: the recogniser is asked to keep going (continuous) and this code
    decides when the speaker is done, with the same growing allowance the
@@ -1092,7 +1296,7 @@ function startStt(target, lang){
   recSession = sess;
   const s = { sess: sess, lang: lang, rec: null, carry: "", inst: "", error: "",
               startedAt: Date.now(), lastHeard: 0, restarts: 0,
-              stopping: false, done: false, tick: null, endWait: null };
+              stopping: false, done: false, tick: null, endWait: null, pitch: null };
   stt = s;
   pauses = 0;
   /* the same hand-over the recorder makes before it opens the microphone */
@@ -1107,6 +1311,8 @@ function startStt(target, lang){
     sttFinish(s);
     return;
   }
+  /* after the recogniser has started, never before: it must not wait for this */
+  if (sess.target === "interpret" && pitchSttOn()) sttPitchOpen(s);
   recording = true;
   startedAt = s.startedAt;
   durationMs = 0;
@@ -1127,6 +1333,54 @@ function startStt(target, lang){
     }
     if (settings.autoStop && waited > allowance && now - s.startedAt > MIN_SPEECH_MS) sttStop(s);
   }, 200);
+}
+
+/* The second capture for the pitch. The AudioContext is made here, still
+   inside the tap (one made after an await may stay suspended on a phone); the
+   microphone arrives later and nothing waits for it. Raw input, no echo
+   cancelling or noise suppression: those are what put a phone into call mode,
+   and they bend the pitch. */
+function sttPitchOpen(s){
+  const p = { ctx: null, stream: null, tr: null, failed: false };
+  s.pitch = p;
+  try {
+    p.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (p.ctx.state === "suspended") p.ctx.resume().catch(() => {});
+  } catch (e) { p.ctx = null; }
+  const md = navigator.mediaDevices;
+  if (!p.ctx || !md || typeof md.getUserMedia !== "function"){
+    /* nothing here to measure with: not a fault of this device's recognition */
+    s.pitch = null;
+    sttPitchClose(p);
+    return;
+  }
+  md.getUserMedia({
+    audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+  }).then((ms) => {
+    if (s.done || s.pitch !== p || !p.ctx){
+      try { ms.getTracks().forEach((t) => t.stop()); } catch (e) {}
+      return;
+    }
+    p.stream = ms;
+    try { p.tr = pitchTracker(p.ctx, p.ctx.createMediaStreamSource(ms)); }
+    catch (e) { p.tr = null; }
+  }).catch(() => {
+    p.failed = true;
+    pitchDisableHere("마이크를 받아쓰기와 같이 열지 못했습니다");
+    sttPitchClose(p);
+  });
+}
+function sttPitchClose(p){
+  if (!p) return;
+  pitchTrackerStop(p.tr);
+  p.tr = null;
+  if (p.stream){
+    try { p.stream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+    p.stream = null;
+  }
+  const c = p.ctx;
+  p.ctx = null;
+  if (c && c.state !== "closed"){ try { c.close().catch(() => {}); } catch (e) {} }
 }
 
 /* Done listening: the recogniser is asked for its last words, and given a
@@ -1170,6 +1424,12 @@ function sttFinish(s){
     rec.onresult = null; rec.onerror = null; rec.onend = null;
     try { rec.abort(); } catch (e) {}
   }
+  /* and the pitch measurement's capture with it; what it heard is kept */
+  const pm = s.pitch;
+  s.pitch = null;
+  const pitchFrames = pm && pm.tr ? pm.tr.points.length : 0;
+  const pitchHint = pm && pm.tr && !s.sess.discarded ? pitchHintText(pm.tr.points) : "";
+  sttPitchClose(pm);
   if (el.sttLive){ el.sttLive.textContent = ""; el.sttLive.hidden = true; }
 
   const sess = s.sess;
@@ -1194,7 +1454,18 @@ function sttFinish(s){
   if (!text){
     resetMic();
     let why = sttErrorText(s.error);
-    if (STT_FATAL.test(s.error) && settings.apiKey){
+    /* Nothing written down while the pitch measurement had the microphone too:
+       the recogniser lost the microphone, or heard nothing while the measuring
+       heard a voice. The measuring is the suspect, so it is switched off on this
+       device and recognition is NOT given up on (no switch to Gemini).
+       "no-speech" alone is not enough — the person may simply have said nothing;
+       it counts only when the measuring heard a voice (the second test). */
+    const pitchSuspect = !!pm && !pm.failed &&
+      (s.error === "audio-capture" || pitchFrames >= PITCH_MIN_TOTAL);
+    if (pitchSuspect){
+      pitchDisableHere(s.error ? "받아쓰기 오류 (" + s.error + ")" : "목소리는 들렸는데 받아쓴 글이 없었습니다");
+      why = "이 기기에서는 억양 측정이 받아쓰기를 방해하는 것 같아 껐습니다 — 다시 말해 주십시오.";
+    } else if (STT_FATAL.test(s.error) && settings.apiKey){
       sttBroken = true;
       refreshMicUi();
       why += " 녹음 방식(Gemini)으로 바꿨습니다 — 다시 눌러 주십시오.";
@@ -1212,7 +1483,7 @@ function sttFinish(s){
     if (typeof lessonAskText === "function") lessonAskText(text, sess.tag);
     return;
   }
-  runInterpret({ kind: "speech", text: text, lang: s.lang }, ms);
+  runInterpret({ kind: "speech", text: text, lang: s.lang, pitch: pitchHint }, ms);
 }
 
 /* the page going to the background must not keep listening */
@@ -1303,6 +1574,8 @@ function stopRecording(){
   recording = false;
   durationMs = Date.now() - startedAt;
   if (hardStop){ clearTimeout(hardStop); hardStop = null; }
+  /* the hint rides on the session, which onRecordingStopped picks up */
+  if (recPitch && recSession) recSession.pitch = pitchHintText(recPitch.points);
   stopLevelMeter();
   let stopping = false;
   try {
@@ -1375,7 +1648,7 @@ async function onRecordingStopped(){
     await lessonAskAudio(b64, mime, durationMs, sess.tag);
     return;
   }
-  await runInterpret({ kind: "audio", data: b64, mime: mime }, durationMs);
+  await runInterpret({ kind: "audio", data: b64, mime: mime, pitch: sess.pitch || "" }, durationMs);
 }
 
 /* Shared path for both spoken and typed input. */
@@ -1992,6 +2265,17 @@ function openSettings(){
   el.autoStop.checked = !!settings.autoStop;
   el.silence.value = settings.silenceMs;
   el.stream.checked = !!settings.stream;
+  if (el.pitchHint){
+    const off = pitchAutoOff();
+    el.pitchHint.checked = settings.pitchHint !== false && !off;
+    if (el.pitchNote){
+      el.pitchNote.hidden = !(off && settings.pitchHint !== false);
+      el.pitchNote.textContent = off
+        ? "이 기기에서 억양 측정이 받아쓰기를 방해하는 것 같아 자동으로 껐습니다 (" + (off.why || "") +
+          "). 다시 켜려면 체크하고 저장하십시오."
+        : "";
+    }
+  }
   el.freeLimit.value = settings.freeLimit;
   el.fx.value = settings.fx;
   el.claudeKey.value = settings.claudeKey;
@@ -2013,6 +2297,15 @@ el.saveSettings.onclick = () => {
   settings.autoStop = el.autoStop.checked;
   settings.silenceMs = Math.min(MAX_PAUSE_MS, Math.max(800, Number(el.silence.value) || DEFAULTS.silenceMs));
   settings.stream = el.stream.checked;
+  if (el.pitchHint){
+    /* checked: on, and a switch-off made by this device is forgotten.
+       Unchecked while it was switched off automatically: left as it is, so
+       saving some other setting does not turn that into the user's choice. */
+    if (el.pitchHint.checked){
+      settings.pitchHint = true;
+      try { localStorage.removeItem(PITCH_OFF_KEY); } catch (e) {}
+    } else if (!pitchAutoOff()) settings.pitchHint = false;
+  }
   settings.freeLimit = Math.max(0, Number(el.freeLimit.value) || 0);
   settings.fx = Math.max(0, Number(el.fx.value) || 0);
   settings.claudeKey = el.claudeKey.value.trim();
