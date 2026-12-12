@@ -6,7 +6,7 @@
    sent, so the model cannot drift no matter how long it runs.
    ============================================================ */
 
-const APP_VERSION = "2026-12-12.1";
+const APP_VERSION = "2026-12-12.2";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
@@ -975,7 +975,10 @@ function pitchTrackerStop(tr){
 const PITCH_OFF_KEY = "interp.pitchAutoOff";
 function pitchAutoOff(){ return jget(PITCH_OFF_KEY, null); }
 function pitchDisableHere(why){ jset(PITCH_OFF_KEY, { why: why, at: new Date().toISOString() }); }
-function pitchSttOn(){ return settings.pitchHint !== false && !pitchAutoOff(); }
+/* Android: Chrome's recogniser runs in the Google app, and a second capture opened
+   by the page takes the microphone from it (it hears only the first word). Off there. */
+const PITCH_STT_BLOCKED = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+function pitchSttOn(){ return !PITCH_STT_BLOCKED && settings.pitchHint !== false && !pitchAutoOff(); }
 
 let stream = null, recorder = null, chunks = [];
 let audioCtx = null, analyser = null, levelTimer = null;
