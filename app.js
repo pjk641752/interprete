@@ -6,7 +6,7 @@
    sent, so the model cannot drift no matter how long it runs.
    ============================================================ */
 
-const APP_VERSION = "2026-12-12.2";
+const APP_VERSION = "2026-12-12.3";
 
 const API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 
@@ -1174,7 +1174,15 @@ function releaseStream(){
 const STT_LANG = { ko: "ko-KR", es: "es-MX" };
 const STT_END_WAIT_MS = 2500;    // after stop(), how long the last words may take
 const STT_NO_SPEECH_MS = 9000;   // nothing heard at all for this long: give up
-const STT_RESTARTS = 6;
+/* Android ends at every pause (above), so each pause costs a restart there:
+   it gets more of them, still bounded by MAX_RECORD_MS. Desktop and iPhone
+   keep the old count. */
+const STT_ANDROID = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent || "");
+const STT_RESTARTS = STT_ANDROID ? 30 : 6;
+/* Android: while a restarted recogniser is not yet listening (start() to
+   onstart), nobody can hear the speaker, so that time is kept off the pause
+   clock; at most this much per restart, in case onstart never comes. */
+const STT_GAP_MAX_MS = 2500;
 /* errors after which recognition is not offered again this session: the
    recording path (Gemini) takes over when there is a Gemini key */
 const STT_FATAL = /^(service-not-allowed|network|language-not-supported|audio-capture|bad-grammar|start)$/;
@@ -1219,6 +1227,8 @@ function joinStt(a, b){
   return a + " " + b;
 }
 const sttText = (s) => joinStt(s.carry, s.inst);
+/* the restart gap so far (Android only; 0 elsewhere) */
+const sttGap = (s, now) => s.gapAt ? Math.min(STT_GAP_MAX_MS, now - s.gapAt) : 0;
 
 function sttPreview(s){
   const t = sttText(s);
@@ -1259,6 +1269,7 @@ function sttWire(s, rec){
     }
     s.inst = joinStt(fin, mid);
     const now = Date.now();
+    if (s.inst) s.gapAt = 0;
     /* they picked the thread back up after a pause: more patience next time */
     if (s.lastHeard && now - s.lastHeard > 700) pauses++;
     if (s.inst) s.lastHeard = now;
@@ -1266,16 +1277,26 @@ function sttWire(s, rec){
     sttPreview(s);
   };
   rec.onerror = (ev) => { s.error = (ev && ev.error) || "error"; };
+  if (STT_ANDROID) rec.onstart = () => {
+    if (stt !== s || s.done || s.rec !== rec || !s.gapAt) return;
+    /* listening again: the gap is not a pause of the speaker's */
+    if (s.lastHeard) s.lastHeard += sttGap(s, Date.now());
+    s.gapAt = 0;
+  };
   rec.onend = () => {
     if (s.done || s.rec !== rec) return;
     /* ended on its own while the speaker still had time: listen on */
     const fatal = STT_FATAL.test(s.error) || s.error === "not-allowed";
-    if (!s.stopping && !fatal && s.lastHeard && s.restarts < STT_RESTARTS &&
+    /* Android also ends (no-speech) before the first word when the speaker is
+       slow to begin; they still have until STT_NO_SPEECH_MS, as elsewhere */
+    const early = STT_ANDROID && !s.lastHeard && Date.now() - s.startedAt < STT_NO_SPEECH_MS;
+    if (!s.stopping && !fatal && (s.lastHeard || early) && s.restarts < STT_RESTARTS &&
         Date.now() - s.startedAt < MAX_RECORD_MS){
       s.carry = sttText(s);
       s.inst = "";
       s.error = "";
       s.restarts++;
+      if (STT_ANDROID && s.lastHeard && !s.gapAt) s.gapAt = Date.now();
       try {
         const Ctor = sttCtor();
         const next = new Ctor();
@@ -1298,7 +1319,7 @@ function startStt(target, lang){
   }
   recSession = sess;
   const s = { sess: sess, lang: lang, rec: null, carry: "", inst: "", error: "",
-              startedAt: Date.now(), lastHeard: 0, restarts: 0,
+              startedAt: Date.now(), lastHeard: 0, restarts: 0, gapAt: 0,
               stopping: false, done: false, tick: null, endWait: null, pitch: null };
   stt = s;
   pauses = 0;
@@ -1329,7 +1350,7 @@ function startStt(target, lang){
       if (now - s.startedAt > STT_NO_SPEECH_MS) sttStop(s);
       return;
     }
-    const waited = now - s.lastHeard, allowance = pauseAllowance();
+    const waited = now - s.lastHeard - sttGap(s, now), allowance = pauseAllowance();
     if (waited > 600){
       const left = Math.max(0, Math.ceil((allowance - waited) / 1000));
       setStatus("계속 말씀하셔도 됩니다 · " + left + "초 뒤 자동 종료");
@@ -1424,7 +1445,7 @@ function sttFinish(s){
   /* the microphone goes back here, whatever state the recogniser is in */
   const rec = s.rec;
   if (rec){
-    rec.onresult = null; rec.onerror = null; rec.onend = null;
+    rec.onresult = null; rec.onerror = null; rec.onend = null; rec.onstart = null;
     try { rec.abort(); } catch (e) {}
   }
   /* and the pitch measurement's capture with it; what it heard is kept */
